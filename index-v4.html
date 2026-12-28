@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حرکت‌یار | ثبت پیش‌طرح انجمن‌های علمی</title>
+    <!-- Eitaa WebApp SDK -->
+    <script>
+        var script = document.createElement('script');
+        script.src = 'https://' + 'eitaa.com/' + 'eitaa-web-app.js';
+        document.head.appendChild(script);
+    </script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-hover: #1e3a8a;
+            --primary-light: #eff6ff;
+            --accent: #2563eb;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --warning: #d97706;
+            --warning-bg: #fffbeb;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            font-size: 14px;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: #ffffff;
+            padding: 24px 20px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 13px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+        }
+
+        aside {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+            position: sticky;
+            top: 16px;
+        }
+
+        aside h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 20%;
+            background: var(--accent);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .step-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .step-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: right;
+            border: none;
+            background: transparent;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .step-btn:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .step-btn.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .step-btn.completed {
+            color: var(--success);
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-btn.active .step-num {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .step-btn.completed .step-num {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        main {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-content h2 {
+            font-size: 18px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .step-content .description {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        label .required {
+            color: var(--danger);
+            margin-right: 2px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--text-main);
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .notice-box {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            margin-top: 16px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .notice-info {
+            background: var(--primary-light);
+            border-right: 4px solid var(--accent);
+            color: #1e40af;
+        }
+
+        .notice-warning {
+            background: var(--warning-bg);
+            border-right: 4px solid var(--warning);
+            color: #92400e;
+        }
+
+        .notice-success {
+            background: var(--success-bg);
+            border-right: 4px solid var(--success);
+            color: #166534;
+        }
+
+        .money-table {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .money-row {
+            display: grid;
+            grid-template-columns: 1fr 160px 42px;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-remove {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            height: 38px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .btn-remove:hover {
+            background: #fee2e2;
+        }
+
+        .total-box {
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .preview-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .preview-card h3 {
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--primary);
+            font-size: 17px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        table.data-table th, table.data-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: right;
+        }
+
+        table.data-table th {
+            background-color: #f8fafc;
+            color: #334155;
+            font-weight: 600;
+            width: 30%;
+        }
+
+        /* ------------------------------------------------------------- */
+        /* PRINT STYLING ARCHITECTURE - GUARANTEED NON-BLANK PRINT AREA  */
+        /* ------------------------------------------------------------- */
+        #print-area {
+            display: none !important;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 12mm 15mm;
+        }
+
+        @media print {
+            /* Hide EVERYTHING in body except #print-area */
+            body > *:not(#print-area) {
+                display: none !important;
+            }
+
+            body, html {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+            }
+
+            #print-area {
+                display: block !important;
+                visibility: visible !important;
+                position: relative !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+
+            .print-header {
+                text-align: center;
+                border-bottom: 2px solid #000000;
+                padding-bottom: 12px;
+                margin-bottom: 18px;
+            }
+
+            .print-header h2 {
+                font-size: 16pt;
+                font-weight: bold;
+                margin-bottom: 4px;
+            }
+
+            .print-header p {
+                font-size: 11pt;
+                color: #333;
+            }
+
+            .print-section-title {
+                font-size: 12pt;
+                font-weight: bold;
+                margin: 16px 0 8px;
+                border-bottom: 1px solid #666;
+                padding-bottom: 4px;
+            }
+
+            table.print-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                margin-bottom: 16px !important;
+            }
+
+            table.print-table th, table.print-table td {
+                border: 1px solid #000000 !important;
+                color: #000000 !important;
+                padding: 7px 10px !important;
+                font-size: 10pt !important;
+                text-align: right !important;
+            }
+
+            table.print-table th {
+                background-color: #f1f5f9 !important;
+                font-weight: bold !important;
+                width: 28%;
+            }
+
+            .print-summary-box {
+                border: 1px solid #000000;
+                padding: 10px 14px;
+                margin-top: 14px;
+                background-color: #f8fafc !important;
+                font-size: 10.5pt;
+                line-height: 1.8;
+            }
+
+            .print-signatures {
+                margin-top: 45px;
+                display: flex !important;
+                justify-content: space-between !important;
+                page-break-inside: avoid !important;
+            }
+
+            .print-sig-box {
+                width: 30%;
+                text-align: center;
+                font-size: 10pt;
+                line-height: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                position: static;
+            }
+            .step-nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+            .step-btn {
+                padding: 8px;
+                font-size: 11px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .money-row {
+                grid-template-columns: 1fr 110px 38px;
+            }
+        }
+    
+        .signature-container {
+            border: 2px dashed #2563eb;
+            border-radius: 12px;
+            padding: 16px;
+            background: #fafafa;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .signature-canvas {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: crosshair;
+            touch-action: none;
+            width: 100%;
+            max-width: 500px;
+            height: 160px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        input.invalid, select.invalid, textarea.invalid {
+            border-color: #dc2626 !important;
+            background-color: #fef2f2 !important;
+        }
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="badge">ایتا برنامک (Eitaa MiniApp)</div>
+    <h1>حرکت‌یار | ثبت پیش‌طرح انجمن‌های علمی</h1>
+    <p>فرم رسمی شماره ۴ ثبت، ارزیابی و دریافت نظر کارشناسی برای فعالیت‌های علمی دانشجویی</p>
+    <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:10px 16px; margin:12px auto 0; max-width:600px; font-size:13px; color:#3730a3; font-weight:600; text-align:center;">📬 گیرنده مستقیم پیش‌طرح: کارشناس انجمن‌های علمی دانشجویی (آیدی ایتا: <strong>@sedmaref</strong>)</div>
+</header>
+
+<div class="container">
+    <aside class="no-print">
+        <h3>
+            <span>مراحل تکمیل</span>
+            <small id="progress-percent" style="color: var(--primary); font-size: 12px;">۲۰٪</small>
+        </h3>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <nav class="step-nav" id="step-nav">
+            <button class="step-btn active" data-step="0">
+                <span class="step-num">۱</span>
+                <span>مشخصات طرح</span>
+            </button>
+            <button class="step-btn" data-step="1">
+                <span class="step-num">۲</span>
+                <span>عوامل و نیازها</span>
+            </button>
+            <button class="step-btn" data-step="2">
+                <span class="step-num">۳</span>
+                <span>هزینه‌ها</span>
+            </button>
+            <button class="step-btn" data-step="3">
+                <span class="step-num">۴</span>
+                <span>درآمدها</span>
+            </button>
+            <button class="step-btn" data-step="4">
+                <span class="step-num">۵</span>
+                <span>امضا و ارسال به @sedmaref</span>
+            </button>
+        </nav>
+        <div class="notice-box notice-info" style="margin-top: 16px; font-size: 12px;">
+            📌 <strong>راهنما:</strong> اطلاعات فرم به‌صورت خودکار نگهداری می‌شوند. با کلیک روی دکمه «چاپ / ذخیره PDF» در هر مرحله، برگه رسمی آماده چاپ خواهد بود.
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="printDocument()" style="width:100%; margin-top:10px;">
+            🖨️ پرینت فوری / PDF
+        </button>
+    </aside>
+
+    <main>
+        <!-- Step 1: Specifications -->
+        <section class="step-content active" id="step-0">
+            <h2>۱. مشخصات کلی طرح</h2>
+            <p class="description">اطلاعات اولیه، موضوع و زمان‌بندی دقیق برنامه را مشخص فرمایید.</p>
+            
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label for="society">نام انجمن علمی دانشجویی <span class="required">*</span></label>
+                    <input type="text" id="society" placeholder="مثلاً: انجمن علمی مهندسی کامپیوتر">
+                </div>
+                <div class="form-group full">
+                    <label for="title">عنوان طرح / فعالیت <span class="required">*</span></label>
+                    <input type="text" id="title" placeholder="عنوان کوتاه، روشن و دقیق برنامه">
+                </div>
+                <div class="form-group">
+                    <label for="competition">حوزه رقابتی جشنواره حرکت</label>
+                    <input type="text" id="competition" placeholder="در صورت ارتباط با جشنواره">
+                </div>
+                <div class="form-group">
+                    <label for="level">سطح برگزاری</label>
+                    <select id="level">
+                        <option value="">انتخاب کنید...</option>
+                        <option value="دانشکده">دانشکده‌ای</option>
+                        <option value="دانشگاه">دانشگاهی</option>
+                        <option value="استانی">استانی</option>
+                        <option value="منطقه‌ای">منطقه‌ای</option>
+                        <option value="ملی">ملی</option>
+                        <option value="بین‌المللی">بین‌المللی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="start">تاریخ شروع</label>
+                    <input type="date" id="start">
+                </div>
+                <div class="form-group">
+                    <label for="end">تاریخ خاتمه</label>
+                    <input type="date" id="end">
+                </div>
+                <div class="form-group">
+                    <label for="schedule">زمان و روزهای برگزاری</label>
+                    <input type="text" id="schedule" placeholder="مثلاً: دوشنبه‌ها ساعت ۱۰ الی ۱۲">
+                </div>
+                <div class="form-group">
+                    <label for="sessions">تعداد جلسات</label>
+                    <input type="number" id="sessions" min="1" value="1">
+                </div>
+                <div class="form-group full">
+                    <label for="venue">محل یا بستر برگزاری</label>
+                    <input type="text" id="venue" placeholder="نام سالن، تالار، آمفی‌تئاتر یا بستر آنلاین (ایتا/سامانه دانشگاه)">
+                </div>
+                <div class="form-group">
+                    <label for="minAudience">حداقل مخاطبان پیش‌بینی‌شده</label>
+                    <input type="number" id="minAudience" min="0" placeholder="مثلاً ۲۰">
+                </div>
+                <div class="form-group">
+                    <label for="maxAudience">حداکثر ظرفیت مخاطبان</label>
+                    <input type="number" id="maxAudience" min="0" placeholder="مثلاً ۱۰۰">
+                </div>
+                <div class="form-group full">
+                    <label for="purpose">هدف و ضرورت اجرای طرح</label>
+                    <textarea id="purpose" placeholder="کدام مسئله یا خلاء آموزشی/پژوهشی پاسخ داده می‌شود؟ خروجی ملموس برای دانشجو چیست؟"></textarea>
+                    <span class="hint">این توضیحات جهت ارزیابی دقیق‌تر توسط شورای دبیران و کارشناسان استفاده می‌شود.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Executive Agents -->
+        <section class="step-content" id="step-1">
+            <h2>۲. عوامل اجرایی و نیازمندی‌ها</h2>
+            <p class="description">مشخصات مدرسان، سخنرانان و هماهنگی‌های دفتری مورد نیاز را وارد کنید.</p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="speaker">نام و نام خانوادگی مدرس / سخنران / سرپرست</label>
+                    <input type="text" id="speaker">
+                </div>
+                <div class="form-group">
+                    <label for="affiliation">وابستگی سازمانی / دانشگاهی</label>
+                    <select id="affiliation">
+                        <option value="">انتخاب کنید...</option>
+                        <option value="داخل دانشگاه">استاد / دانشجوی داخل دانشگاه</option>
+                        <option value="خارج از دانشگاه">مدعو / مهمان خارج از دانشگاه</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expertise">شغل / تخصص علمی</label>
+                    <input type="text" id="expertise">
+                </div>
+                <div class="form-group">
+                    <label for="phone">شماره همراه مدرس/سخنران</label>
+                    <input type="text" id="phone" placeholder="۰۹XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label for="studentNo">شماره دانشجویی (در صورت شمول)</label>
+                    <input type="text" id="studentNo">
+                </div>
+                <div class="form-group">
+                    <label for="nationalId">کد ملی (جهت هماهنگی حراست/اداری)</label>
+                    <input type="text" id="nationalId">
+                </div>
+                <div class="form-group full">
+                    <label for="requests">امکانات درخواستی از دفتر انجمن‌های علمی</label>
+                    <textarea id="requests" placeholder="مثلاً: رزرو تالار، تجهیزات صوت و تصویر، سیستم پذیرایی، مجوز ورود مدعوین و..."></textarea>
+                </div>
+                <div class="form-group full">
+                    <label for="team">اعضای تیم اجرایی و شرح مسئولیت‌ها</label>
+                    <textarea id="team" placeholder="نام و نام خانوادگی — مسئولیت — وظیفه اصلی (هر نفر در یک سطر)"></textarea>
+                </div>
+            </div>
+            
+            <div class="notice-box notice-warning">
+                ⚠️ <strong>تذکر امنیتی:</strong> کدملی و شماره تماس صرفاً جهت صدور مجوزهای اداری در سامانه قرار می‌گیرد و محرمانه خواهد بود.
+            </div>
+        </section>
+
+        <!-- Step 3: Expenses -->
+        <section class="step-content" id="step-2">
+            <h2>۳. برآورد هزینه‌های طرح</h2>
+            <p class="description">تمام مبالغ را به <strong>ریال</strong> وارد کنید. امکان اضافه یا حذف ردیف‌های هزینه وجود دارد.</p>
+
+            <div id="costs-container" class="money-table"></div>
+
+            <button type="button" class="btn btn-secondary" onclick="addCostRow()">
+                ➕ افزودن ردیف هزینه جدید
+            </button>
+
+            <div class="total-box" style="margin-top: 16px;">
+                <span>مجموع برآورد هزینه‌ها:</span>
+                <span id="cost-total-display" style="color: var(--danger);">۰ ریال</span>
+            </div>
+
+            <div class="form-group full" style="margin-top: 16px;">
+                <label for="costNotes">مبنا و توضیحات برآورد هزینه</label>
+                <textarea id="costNotes" placeholder="پیش‌فاکتور، استعلام قیمت یا شیوه محاسبه هزینه‌ها را شرح دهید."></textarea>
+            </div>
+        </section>
+
+        <!-- Step 4: Income -->
+        <section class="step-content" id="step-3">
+            <h2>۴. برآورد درآمدهای طرح</h2>
+            <p class="description">منابع مالی احتمالی (حق ثبت‌نام یا حامی مالی) را ثبت کنید.</p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fee">مبلغ ثبت‌نام هر نفر (ریال)</label>
+                    <input type="number" id="fee" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="registrants">تعداد پیش‌بینی‌شده ثبت‌نام‌کنندگان</label>
+                    <input type="number" id="registrants" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="sponsor">مبلغ حمایت مالی / اسپانسرینگ (ریال)</label>
+                    <input type="number" id="sponsor" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="sponsorName">نام یا وضعیت حامی مالی</label>
+                    <input type="text" id="sponsorName" placeholder="مثلاً: شرکت X (در حال مذاکره)">
+                </div>
+                <div class="form-group full">
+                    <label for="incomeNotes">توضیحات تکمیلی درآمدها</label>
+                    <textarea id="incomeNotes" placeholder="سایر شرایط درآمدی یا نحوه اخذ هزینه‌ها"></textarea>
+                </div>
+            </div>
+
+            <div class="total-box" style="margin-top: 16px;">
+                <span>مجموع درآمد پیش‌بینی‌شده:</span>
+                <span id="income-total-display" style="color: var(--success);">۰ ریال</span>
+            </div>
+
+            <div class="notice-box notice-info" id="balance-box" style="margin-top: 16px;">
+                تراز مالی پیش‌بینی‌شده: در حال محاسبه...
+            </div>
+        </section>
+
+        <!-- Step 5: Review & Submit -->
+        <section class="step-content" id="step-4">
+            <h2>۵. بازبینی نهایی و ارسال به ایتا</h2>
+            <p class="description">لطفاً خلاصه پیش‌طرح خود را بررسی کرده و سپس روی «ارسال نهایی به ایتا» کلیک فرمایید.</p>
+
+            <div id="validation-box" class="notice-box notice-warning">
+                در حال بررسی صحت اطلاعات...
+            </div>
+
+            <div class="preview-card" id="preview-content"></div>
+
+            <div class="signature-container">
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; color: var(--primary);">
+                    ✍️ <strong>امضای دیجیتال متقاضی (دبیر انجمن) <span style="color:red;">*</span></strong>
+                </label>
+                <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
+                    لطفاً امضای خود را با انگشت (در موبایل) یا موس (در کامپیوتر) در کادر زیر رسم نمایید:
+                </p>
+                <canvas id="signature-pad" class="signature-canvas" width="500" height="160"></canvas>
+                <div style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
+                    <button type="button" class="btn btn-secondary" onclick="clearSignature()" style="font-size:12px; padding:6px 14px;">
+                        🗑️ پاک کردن و امضای مجدد
+                    </button>
+                </div>
+                <div id="signature-status" style="font-size:12px; font-weight:600; margin-top:6px; color:var(--danger);">
+                    ⚠️ امضای دیجیتال هنوز ثبت نشده است.
+                </div>
+            </div>
+
+
+            <div class="actions-bar no-print" style="border-top: none; padding-top: 0;">
+                <button type="button" class="btn btn-success" onclick="sendToEitaaDirectly()" style="font-size: 14px; padding: 12px 24px;">
+                    🚀 ارسال نهایی به ایتا (sendData)
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="printDocument()">
+                    🖨️ چاپ / خروجی PDF
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="copyTextSummary()">
+                    📋 کپی متن کامل طرح
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="actions-bar no-print">
+            <button type="button" class="btn btn-secondary" id="btn-prev" onclick="navigateStep(-1)" disabled>
+                مرحله قبل
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next" onclick="navigateStep(1)">
+                مرحله بعد
+            </button>
+        </div>
+    </main>
+</div>
+
+<!-- DEDICATED PRINT CONTAINER (ALWAYS RENDERED DIRECTLY UNDER BODY) -->
+<div id="print-area"></div>
+
+<script>
+    let currentStep = 0;
+    const defaultCostCategories = [
+        'طراحی پوستر / ساخت کلیپ تبلیغاتی',
+        'حق‌الزحمه مدرس / سخنران / راننده',
+        'صدور گواهی / لوح تقدیر / تندیس',
+        'ایاب و ذهاب و حمل‌ونقل',
+        'جوایز و هدایای برندگان',
+        'تجهیزات، ابزار و لوازم مصرفی',
+        'پذیرایی از شرکت‌کنندگان و مدعوین',
+        'سایر هزینه‌های غیرپیش‌بینی‌شده'
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.Eitaa && window.Eitaa.WebApp) {
+            window.Eitaa.WebApp.ready();
+            window.Eitaa.WebApp.expand();
+        }
+
+        const costsContainer = document.getElementById('costs-container');
+        defaultCostCategories.forEach(cat => {
+            addCostRow(cat, '');
+        });
+
+        document.querySelectorAll('#fee, #registrants, #sponsor').forEach(input => {
+            input.addEventListener('input', calculateIncome);
+        });
+
+        // Add real-time update listeners to ALL inputs
+        document.addEventListener('input', updateAllPrintViews);
+        document.addEventListener('change', updateAllPrintViews);
+
+        renderStep();
+        updateAllPrintViews();
+    });
+
+    function navigateStep(direction) {
+        if (direction === 1 && currentStep === 0) {
+            const title = document.getElementById('title').value.trim();
+            const society = document.getElementById('society').value.trim();
+            if (!society || !title) {
+                alert('لطفاً نام انجمن و عنوان طرح را وارد نمایید.');
+                return;
+            }
+        }
+
+        currentStep = Math.max(0, Math.min(4, currentStep + direction));
+        renderStep();
+    }
+
+    function renderStep() {
+        document.querySelectorAll('.step-content').forEach((el, idx) => {
+            el.classList.toggle('active', idx === currentStep);
+        });
+
+        document.querySelectorAll('.step-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx === currentStep);
+            btn.classList.toggle('completed', idx < currentStep);
+        });
+
+        const percent = ((currentStep + 1) * 20) + '%';
+        document.getElementById('progress-bar').style.width = percent;
+        document.getElementById('progress-percent').innerText = percent;
+
+        document.getElementById('btn-prev').disabled = currentStep === 0;
+        document.getElementById('btn-next').style.display = currentStep === 4 ? 'none' : 'inline-flex';
+
+        updateAllPrintViews();
+    }
+
+    document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentStep = parseInt(btn.dataset.step);
+            renderStep();
+        });
+    });
+
+    function addCostRow(description = '', amount = '') {
+        const container = document.getElementById('costs-container');
+        const row = document.createElement('div');
+        row.className = 'money-row';
+        row.innerHTML = `
+            <input type="text" class="cost-desc" placeholder="شرح هزینه" value="${escapeHtml(description)}">
+            <input type="number" class="cost-amount" placeholder="مبلغ (ریال)" min="0" value="${amount}">
+            <button type="button" class="btn-remove" onclick="removeCostRow(this)" title="حذف ردیف">×</button>
+        `;
+
+        row.querySelectorAll('input').forEach(i => i.addEventListener('input', calculateExpenses));
+        container.appendChild(row);
+        calculateExpenses();
+        updateAllPrintViews();
+    }
+
+    function removeCostRow(btn) {
+        btn.closest('.money-row').remove();
+        calculateExpenses();
+        updateAllPrintViews();
+    }
+
+    function calculateExpenses() {
+        let total = 0;
+        document.querySelectorAll('.cost-amount').forEach(input => {
+            total += Number(input.value || 0);
+        });
+        document.getElementById('cost-total-display').innerText = total.toLocaleString('fa-IR') + ' ریال';
+        calculateBalance();
+        return total;
+    }
+
+    function calculateIncome() {
+        const fee = Number(document.getElementById('fee').value || 0);
+        const registrants = Number(document.getElementById('registrants').value || 0);
+        const sponsor = Number(document.getElementById('sponsor').value || 0);
+
+        const totalIncome = (fee * registrants) + sponsor;
+        document.getElementById('income-total-display').innerText = totalIncome.toLocaleString('fa-IR') + ' ریال';
+        calculateBalance();
+        return totalIncome;
+    }
+
+    function calculateBalance() {
+        const expenses = calculateExpenses();
+        const income = calculateIncome();
+        const net = income - expenses;
+
+        const balanceBox = document.getElementById('balance-box');
+        if (net >= 0) {
+            balanceBox.className = 'notice-box notice-success';
+            balanceBox.innerHTML = `💡 <strong>تراز مالی:</strong> مازاد پیش‌بینی‌شده معادل <strong>${net.toLocaleString('fa-IR')} ریال</strong> است.`;
+        } else {
+            balanceBox.className = 'notice-box notice-warning';
+            balanceBox.innerHTML = `⚠️ <strong>تراز مالی:</strong> کسری بودجه پیش‌بینی‌شده معادل <strong>${Math.abs(net).toLocaleString('fa-IR')} ریال</strong> است که نیازمند تأیید حمایت دانشگاه می‌باشد.`;
+        }
+    }
+
+    function getFormDataPayload() {
+        const payload = {};
+        document.querySelectorAll('input[id], select[id], textarea[id]').forEach(el => {
+            if (el.id) payload[el.id] = el.value.trim();
+        });
+
+        payload.expenses = [];
+        document.querySelectorAll('.money-row').forEach(row => {
+            const desc = row.querySelector('.cost-desc').value.trim();
+            const amt = Number(row.querySelector('.cost-amount').value || 0);
+            if (desc || amt > 0) {
+                payload.expenses.push({ description: desc, amount: amt });
+            }
+        });
+
+        payload.totalExpenses = calculateExpenses();
+        payload.totalIncome = calculateIncome();
+        payload.netBalance = payload.totalIncome - payload.totalExpenses;
+        payload.submittedAt = new Date().toLocaleDateString('fa-IR');
+
+        return payload;
+    }
+
+    function updateAllPrintViews() {
+        const data = getFormDataPayload();
+        
+        // 1. Update On-Screen Preview Card (Step 5)
+        const required = [
+            { label: 'نام انجمن', val: data.society },
+            { label: 'عنوان طرح', val: data.title },
+            { label: 'محل برگزاری', val: data.venue },
+            { label: 'تاریخ شروع', val: data.start }
+        ];
+
+        const missing = required.filter(r => !r.val).map(r => r.label);
+        const valBox = document.getElementById('validation-box');
+        if (valBox) {
+            if (missing.length > 0) {
+                valBox.className = 'notice-box notice-warning';
+                valBox.innerHTML = `⚠️ <strong>نیاز به تکمیل:</strong> موارد مقابل هنوز وارد نشده‌اند: <strong>${missing.join('، ')}</strong>`;
+            } else {
+                valBox.className = 'notice-box notice-success';
+                valBox.innerHTML = `✅ <strong>تأیید اولیه:</strong> تمام اطلاعات پایه با موفقیت ثبت شده‌اند.`;
+            }
+        }
+
+        let previewHtml = `
+            <h3>پیش‌نویس پیش‌طرح فعالیت علمی (فرم شماره ۴)</h3>
+            <table class="data-table">
+                <tbody>
+                    <tr><th>نام انجمن علمی</th><td>${escapeHtml(data.society || '—')}</td></tr>
+                    <tr><th>عنوان طرح</th><td>${escapeHtml(data.title || '—')}</td></tr>
+                    <tr><th>حوزه رقابتی</th><td>${escapeHtml(data.competition || 'غیرمرتبط')}</td></tr>
+                    <tr><th>سطح برگزاری</th><td>${escapeHtml(data.level || '—')}</td></tr>
+                    <tr><th>زمان‌بندی</th><td>از ${escapeHtml(data.start || '—')} تا ${escapeHtml(data.end || '—')} (${escapeHtml(data.schedule || '—')})</td></tr>
+                    <tr><th>محل برگزاری</th><td>${escapeHtml(data.venue || '—')}</td></tr>
+                    <tr><th>ظرفیت مخاطبان</th><td>از ${data.minAudience || 0} تا ${data.maxAudience || 0} نفر</td></tr>
+                    <tr><th>هدف و ضرورت</th><td>${escapeHtml(data.purpose || '—')}</td></tr>
+                    <tr><th>مدرس / سخنران</th><td>${escapeHtml(data.speaker || '—')} (${escapeHtml(data.affiliation || '—')}) — ${escapeHtml(data.expertise || '')}</td></tr>
+                    <tr><th>امکانات درخواستی</th><td>${escapeHtml(data.requests || '—')}</td></tr>
+                    <tr><th>اعضای تیم اجرایی</th><td>${escapeHtml(data.team || '—')}</td></tr>
+                </tbody>
+            </table>
+
+            <h4 style="margin: 16px 0 8px; color: var(--primary);">ریز هزینه‌های پیش‌بینی‌شده</h4>
+            <table class="data-table">
+                <thead>
+                    <tr><th>ردیف</th><th>شرح هزینه</th><th>مبلغ (ریال)</th></tr>
+                </thead>
+                <tbody>
+        `;
+
+        if (data.expenses.length === 0) {
+            previewHtml += `<tr><td colspan="3" style="text-align:center;">ردیف هزینه‌ای ثبت نشده است.</td></tr>`;
+        } else {
+            data.expenses.forEach((exp, i) => {
+                previewHtml += `<tr><td>${i + 1}</td><td>${escapeHtml(exp.description)}</td><td>${exp.amount.toLocaleString('fa-IR')} ریال</td></tr>`;
+            });
+        }
+
+        previewHtml += `
+                <tr><th colspan="2">مجموع کل هزینه‌ها</th><td><strong>${data.totalExpenses.toLocaleString('fa-IR')} ریال</strong></td></tr>
+                </tbody>
+            </table>
+
+            <h4 style="margin: 16px 0 8px; color: var(--primary);">خلاصه درآمدها و تراز مالی</h4>
+            <p style="font-size: 13px; margin-bottom: 6px;">ثبت‌نام: <strong>${(data.fee * data.registrants).toLocaleString('fa-IR')} ریال</strong> | حمایت مالی: <strong>${Number(data.sponsor).toLocaleString('fa-IR')} ریال</strong></p>
+            <p style="font-size: 13px; margin-bottom: 6px;"><strong>مجموع درآمد:</strong> ${data.totalIncome.toLocaleString('fa-IR')} ریال</p>
+            <p style="font-size: 14px; margin-top: 10px; padding: 10px; background: #f8fafc; border-radius: 8px;">
+                <strong>تراز مالی نهایی:</strong> <span style="color: ${data.netBalance >= 0 ? 'var(--success)' : 'var(--danger)'};">${data.netBalance.toLocaleString('fa-IR')} ریال (${data.netBalance >= 0 ? 'مازاد' : 'کسری'})</span>
+            </p>
+        `;
+
+        document.getElementById('preview-content').innerHTML = previewHtml;
+
+        // 2. Update DEDICATED #print-area (Guarantees NEVER BLANK on window.print)
+        let printHtml = `
+            <div class="print-header">
+                <h2>فرم شماره ۴ - پیش‌طرح فعالیت‌های علمی دانشجویی</h2>
+                <p>دانشگاه صنعتی شاهرود | معاونت فرهنگی و اجتماعی</p>
+            </div>
+
+            <div class="print-section-title">۱. مشخصات کلی و زمان‌بندی طرح</div>
+            <table class="print-table">
+                <tbody>
+                    <tr><th>نام انجمن علمی</th><td>${escapeHtml(data.society || '—')}</td><th>عنوان طرح</th><td>${escapeHtml(data.title || '—')}</td></tr>
+                    <tr><th>حوزه رقابتی</th><td>${escapeHtml(data.competition || 'غیرمرتبط')}</td><th>سطح برگزاری</th><td>${escapeHtml(data.level || '—')}</td></tr>
+                    <tr><th>تاریخ شروع تا خاتمه</th><td>از ${escapeHtml(data.start || '—')} تا ${escapeHtml(data.end || '—')}</td><th>ساعت و روزها</th><td>${escapeHtml(data.schedule || '—')} (${data.sessions || 1} جلسه)</td></tr>
+                    <tr><th>محل برگزاری</th><td>${escapeHtml(data.venue || '—')}</td><th>ظرفیت مخاطبان</th><td>از ${data.minAudience || 0} تا ${data.maxAudience || 0} نفر</td></tr>
+                    <tr><th>هدف و ضرورت</th><td colspan="3">${escapeHtml(data.purpose || '—')}</td></tr>
+                </tbody>
+            </table>
+
+            <div class="print-section-title">۲. مشخصات مدرسان، مدعوین و نیازمندی‌ها</div>
+            <table class="print-table">
+                <tbody>
+                    <tr><th>مدرس / سخنران</th><td>${escapeHtml(data.speaker || '—')}</td><th>وابستگی سازمانی</th><td>${escapeHtml(data.affiliation || '—')}</td></tr>
+                    <tr><th>تخصص / شغل</th><td>${escapeHtml(data.expertise || '—')}</td><th>شماره تماس / کد ملی</th><td>${escapeHtml(data.phone || '—')} / ${escapeHtml(data.nationalId || '—')}</td></tr>
+                    <tr><th>نیازمندی‌های دفتر</th><td colspan="3">${escapeHtml(data.requests || '—')}</td></tr>
+                    <tr><th>تیم اجرایی</th><td colspan="3">${escapeHtml(data.team || '—')}</td></tr>
+                </tbody>
+            </table>
+
+            <div class="print-section-title">۳. جدول هزینه‌های پیش‌بینی‌شده (ریال)</div>
+            <table class="print-table">
+                <thead>
+                    <tr><th style="width:8%;">ردیف</th><th>شرح هزینه</th><th style="width:30%;">مبلغ برآوردی (ریال)</th></tr>
+                </thead>
+                <tbody>
+        `;
+
+        if (data.expenses.length === 0) {
+            printHtml += `<tr><td colspan="3" style="text-align:center;">هیچ ردیف هزینه‌ای وارد نشده است.</td></tr>`;
+        } else {
+            data.expenses.forEach((exp, i) => {
+                printHtml += `<tr><td style="text-align:center;">${i + 1}</td><td>${escapeHtml(exp.description)}</td><td>${exp.amount.toLocaleString('fa-IR')} ریال</td></tr>`;
+            });
+        }
+
+        printHtml += `
+                    <tr><th colspan="2" style="text-align:left;">مجموع کل هزینه‌ها</th><td><strong>${data.totalExpenses.toLocaleString('fa-IR')} ریال</strong></td></tr>
+                </tbody>
+            </table>
+
+            <div class="print-section-title">۴. پیش‌بینی درآمدها و وضعیت تراز مالی</div>
+            <table class="print-table">
+                <tbody>
+                    <tr><th>درآمد ثبت‌نام</th><td>${(data.fee * data.registrants).toLocaleString('fa-IR')} ریال (نرخ: ${Number(data.fee).toLocaleString('fa-IR')} ریال × ${data.registrants || 0} نفر)</td></tr>
+                    <tr><th>حمایت مالی (اسپانسر)</th><td>${Number(data.sponsor).toLocaleString('fa-IR')} ریال (${escapeHtml(data.sponsorName || 'نامشخص')})</td></tr>
+                    <tr><th>کل درآمد پیش‌بینی‌شده</th><td><strong>${data.totalIncome.toLocaleString('fa-IR')} ریال</strong></td></tr>
+                </tbody>
+            </table>
+
+            <div class="print-summary-box">
+                <strong>تراز مالی نهایی:</strong> ${data.netBalance.toLocaleString('fa-IR')} ریال (${data.netBalance >= 0 ? 'مازاد پیش‌بینی‌شده' : 'کسری پیش‌بینی‌شده نیازمند حمایت دانشگاه'})
+                <br>
+                <strong>مبنای هزینه‌ها:</strong> ${escapeHtml(data.costNotes || 'توضیحاتی وارد نشده است.')}
+            </div>
+
+            <div class="print-signatures">
+                <div class="print-sig-box">
+                    <strong>دبیر انجمن علمی دانشجویی</strong>
+                    <br><br><br>
+                    امضا و تاریخ: ....................
+                </div>
+                <div class="print-sig-box">
+                    <strong>مشاور علمی انجمن علمی</strong>
+                    <br><br><br>
+                    امضا و تاریخ: ....................
+                </div>
+                <div class="print-sig-box">
+                    <strong>کارشناس امور انجمن‌های علمی</strong>
+                    <br><br><br>
+                    امضا و تاریخ: ....................
+                </div>
+            </div>
+        `;
+
+        document.getElementById('print-area').innerHTML = printHtml;
+    }
+
+    function printDocument() {
+        updateAllPrintViews();
+        setTimeout(() => {
+            window.print();
+        }, 100);
+    }
+
+    function sendToEitaaDirectly() {
+        const payload = getFormDataPayload();
+
+        if (!payload.title || !payload.society) {
+            alert('لطفاً پیش از ارسال، عنوان طرح و نام انجمن را وارد نمایید.');
+            return;
+        }
+
+        const jsonString = JSON.stringify(payload);
+
+        if (window.Eitaa && window.Eitaa.WebApp && typeof window.Eitaa.WebApp.sendData === 'function') {
+            window.Eitaa.WebApp.sendData(jsonString);
+        } else {
+            console.log("Eitaa Payload:", payload);
+            alert("✅ فرم بررسی شد.\n\nتذکر: این برنامک در حال حاضر بیرون از محیط ایتا باز شده است. در صورت اجرا داخل پیام‌رسان ایتا، این اطلاعات مستقیماً به چت ارسال خواهد شد.\n\nمتن خلاصه طرح کپی گردید.");
+            copyTextSummary();
+        }
+    }
+
+    function copyTextSummary() {
+        const payload = getFormDataPayload();
+        let text = `📌 **پیش‌طرح فعالیت علمی (فرم ۴)**\n`;
+        text += `🔹 انجمن: ${payload.society || '—'}\n`;
+        text += `🔹 عنوان: ${payload.title || '—'}\n`;
+        text += `🔹 تاریخ: ${payload.start || '—'} تا ${payload.end || '—'}\n`;
+        text += `🔹 محل: ${payload.venue || '—'}\n`;
+        text += `💰 هزینه کل: ${payload.totalExpenses.toLocaleString('fa-IR')} ریال\n`;
+        text += `💵 درآمد کل: ${payload.totalIncome.toLocaleString('fa-IR')} ریال\n`;
+        text += `⚖️ تراز مالی: ${payload.netBalance.toLocaleString('fa-IR')} ریال\n`;
+
+        navigator.clipboard.writeText(text).then(() => {
+            alert('📋 متن خلاصه پیش‌طرح با موفقیت در حافظه کپی شد! می‌توانید آن را در چت ایتا پیست کنید.');
+        }).catch(() => {
+            alert(text);
+        });
+    }
+
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (m) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[m];
+        });
+    }
+
+    let isSignatureProvided = false;
+    let canvas, ctx, isDrawing = false;
+
+    function initSignaturePad() {
+        canvas = document.getElementById('signature-pad');
+        if (!canvas) return;
+        ctx = canvas.getContext('2d');
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = "round";
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            if (e.cancelable) e.preventDefault();
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            isSignatureProvided = true;
+            updateSignatureStatus();
+            if (e.cancelable) e.preventDefault();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        canvas.addEventListener('touchend', stopDrawing);
+    }
+
+    function clearSignature() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        isSignatureProvided = false;
+        updateSignatureStatus();
+    }
+
+    function updateSignatureStatus() {
+        const statusEl = document.getElementById('signature-status');
+        if (!statusEl) return;
+        if (isSignatureProvided) {
+            statusEl.style.color = "var(--success)";
+            statusEl.innerHTML = "✅ امضای دیجیتال با موفقیت ثبت شد.";
+        } else {
+            statusEl.style.color = "var(--danger)";
+            statusEl.innerHTML = "⚠️ امضای دیجیتال هنوز ثبت نشده است.";
+        }
+    }
+
+    function validateAllFieldsStrictly() {
+        const allInputs = document.querySelectorAll('input[id], select[id], textarea[id]');
+        let missing = [];
+
+        allInputs.forEach(el => {
+            if (!el.value || !el.value.trim()) {
+                el.classList.add('invalid');
+                const labelObj = el.closest('.form-group') ? el.closest('.form-group').querySelector('label') : null;
+                const labelText = labelObj ? labelObj.innerText.replace('*', '').trim() : el.id;
+                missing.push(labelText);
+            } else {
+                el.classList.remove('invalid');
+            }
+        });
+
+        document.querySelectorAll('.money-row').forEach((row, i) => {
+            const descInp = row.querySelector('.cost-desc');
+            const amtInp = row.querySelector('.cost-amount');
+            if (!descInp.value.trim() || !amtInp.value.trim()) {
+                missing.push(`ردیف هزینه شماره ${i + 1}`);
+                if (!descInp.value.trim()) descInp.classList.add('invalid');
+                if (!amtInp.value.trim()) amtInp.classList.add('invalid');
+            }
+        });
+
+        if (!isSignatureProvided) {
+            missing.push('امضای دیجیتال متقاضی');
+        }
+
+        return missing;
+    }
+
+    function sendToEitaaDirectly() {
+        const missing = validateAllFieldsStrictly();
+        if (missing.length > 0) {
+            alert('❌ طبق قوانین ارسال پیش‌طرح به کارشناس (@sedmaref)، تمامی فیلدها و امضای دیجیتال باید کامل شوند.\n\nموارد ناقص (' + missing.length + ' مورد):\n• ' + missing.join('\n• '));
+            return;
+        }
+
+        const payload = getFormDataPayload();
+        payload.signatureImg = isSignatureProvided ? canvas.toDataURL('image/png') : null;
+
+        downloadStandaloneHTMLFile(payload);
+
+        if (window.Eitaa && window.Eitaa.WebApp && typeof window.Eitaa.WebApp.sendData === 'function') {
+            window.Eitaa.WebApp.sendData(JSON.stringify(payload));
+        }
+
+        setTimeout(() => {
+            alert('✅ پیش‌طرح کامل به همراه امضای دیجیتال به صورت فایل HTML تولید و دانلود شد.\n\nهم‌اکنون لینک گفتگو با کارشناس محترم (@sedmaref) باز می‌شود تا فایل HTML را ارسال کنید.');
+            window.location.href = "https://eitaa.com/sedmaref";
+        }, 800);
+    }
+
+    function downloadStandaloneHTMLFile(payload) {
+        const standaloneHTML = `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>پیش‌طرح ${escapeHtml(payload.title)} - ارسال به @sedmaref</title>
+    <style>
+        body { font-family: Tahoma, Arial, sans-serif; background: #f8fafc; padding: 20px; direction: rtl; color: #0f172a; line-height: 1.8; }
+        .card { max-width: 850px; margin: 0 auto; background: #fff; border: 2px solid #1e40af; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #1e40af; border-bottom: 2px solid #eff6ff; padding-bottom: 10px; font-size: 20px; }
+        h4 { text-align: center; color: #475569; font-size: 13px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: right; }
+        th { background: #f1f5f9; width: 30%; font-weight: bold; }
+        .sig-box { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 2px solid #0f172a; text-align: center; }
+        .sig-item { width: 30%; font-size: 12px; }
+        .img-sig { max-height: 65px; border: 1px solid #cbd5e1; padding: 4px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>پیش‌طرح رسمی فعالیت‌های علمی دانشجویی (فرم شماره ۴)</h2>
+        <h4>ارسال‌شده به کارشناس انجمن‌های علمی دانشجویی (آیدی ایتا: @sedmaref)</h4>
+        <table>
+            <tr><th>نام انجمن علمی</th><td>${escapeHtml(payload.society)}</td></tr>
+            <tr><th>عنوان طرح / فعالیت</th><td>${escapeHtml(payload.title)}</td></tr>
+            <tr><th>حوزه رقابتی حرکت</th><td>${escapeHtml(payload.competition)}</td></tr>
+            <tr><th>سطح برگزاری</th><td>${escapeHtml(payload.level)}</td></tr>
+            <tr><th>زمان‌بندی</th><td>از ${escapeHtml(payload.start)} تا ${escapeHtml(payload.end)} (${escapeHtml(payload.schedule)})</td></tr>
+            <tr><th>محل برگزاری</th><td>${escapeHtml(payload.venue)}</td></tr>
+            <tr><th>ظرفیت مخاطبان</th><td>از ${payload.minAudience} تا ${payload.maxAudience} نفر</td></tr>
+            <tr><th>هدف و ضرورت</th><td>${escapeHtml(payload.purpose)}</td></tr>
+            <tr><th>مدرس / سخنران</th><td>${escapeHtml(payload.speaker)} (${escapeHtml(payload.affiliation)}) — تخصص: ${escapeHtml(payload.expertise)} — همراه: ${escapeHtml(payload.phone)}</td></tr>
+            <tr><th>مشخصات متقاضی</th><td>کد ملی: ${escapeHtml(payload.nationalId)} | شماره دانشجویی: ${escapeHtml(payload.studentNo)}</td></tr>
+            <tr><th>امکانات درخواستی</th><td>${escapeHtml(payload.requests)}</td></tr>
+            <tr><th>تیم اجرایی</th><td>${escapeHtml(payload.team)}</td></tr>
+        </table>
+
+        <h3 style="color:#1e40af; font-size:15px;">ریز هزینه‌های پیش‌بینی‌شده</h3>
+        <table>
+            <thead><tr><th>شرح هزینه</th><th>مبلغ (ریال)</th></tr></thead>
+            <tbody>
+                ${payload.expenses.map(e => `<tr><td>${escapeHtml(e.description)}</td><td>${e.amount.toLocaleString('fa-IR')} ریال</td></tr>`).join('')}
+                <tr><th>مجموع کل هزینه‌ها</th><td><strong>${payload.totalExpenses.toLocaleString('fa-IR')} ریال</strong></td></tr>
+            </tbody>
+        </table>
+
+        <h3 style="color:#1e40af; font-size:15px;">تراز مالی و درآمدها</h3>
+        <p>مجموع درآمد: ${payload.totalIncome.toLocaleString('fa-IR')} ریال | <strong>تراز نهایی: ${payload.netBalance.toLocaleString('fa-IR')} ریال (${payload.netBalance >= 0 ? 'مازاد' : 'کسری'})</strong></p>
+
+        <div class="sig-box">
+            <div class="sig-item">
+                <p><strong>متقاضی / دبیر انجمن</strong></p>
+                ${payload.signatureImg ? `<img src="${payload.signatureImg}" class="img-sig" alt="امضا">` : ''}
+                <p>امضا و تاریخ: ${payload.submittedAt}</p>
+            </div>
+            <div class="sig-item">
+                <p><strong>کارشناس انجمن‌های علمی (@sedmaref)</strong></p>
+                <br><br><p>بررسی و نظر کارشناسی</p>
+            </div>
+            <div class="sig-item">
+                <p><strong>مدیریت امور فرهنگی</strong></p>
+                <br><br><p>تأیید و تصویب نهایی</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>`;
+
+        const blob = new Blob([standaloneHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `PishTarh_${payload.society ? payload.society.replace(/\s+/g, '_') : 'Harekatyar'}_@sedmaref.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+</script>
+</body>
+</html>
