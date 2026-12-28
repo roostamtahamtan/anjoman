@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حرکت‌یار | ثبت پیش‌طرح انجمن‌های علمی</title>
+    <!-- Eitaa WebApp SDK -->
+    <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-hover: #1e3a8a;
+            --primary-light: #eff6ff;
+            --accent: #2563eb;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --warning: #d97706;
+            --warning-bg: #fffbeb;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            font-size: 14px;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: #ffffff;
+            padding: 24px 20px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            color: #ffffff !important;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 13px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+        }
+
+        aside {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+            position: sticky;
+            top: 16px;
+        }
+
+        aside h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 20%;
+            background: var(--accent);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .step-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .step-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: right;
+            border: none;
+            background: transparent;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .step-btn:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .step-btn.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .step-btn.completed {
+            color: var(--success);
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-btn.active .step-num {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .step-btn.completed .step-num {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        main {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-content h2 {
+            font-size: 18px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .step-content .description {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        label .required {
+            color: var(--danger);
+            margin-right: 2px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--text-main);
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .notice-box {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            margin-top: 16px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .notice-info {
+            background: var(--primary-light);
+            border-right: 4px solid var(--accent);
+            color: #1e40af;
+        }
+
+        .notice-warning {
+            background: var(--warning-bg);
+            border-right: 4px solid var(--warning);
+            color: #92400e;
+        }
+
+        .notice-success {
+            background: var(--success-bg);
+            border-right: 4px solid var(--success);
+            color: #166534;
+        }
+
+        .money-table {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .money-row {
+            display: grid;
+            grid-template-columns: 1fr 160px 42px;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-remove {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            height: 38px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .btn-remove:hover {
+            background: #fee2e2;
+        }
+
+        .total-box {
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .preview-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .preview-card h3 {
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--primary);
+            font-size: 17px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        table.data-table th, table.data-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: right;
+        }
+
+        table.data-table th {
+            background-color: #f8fafc;
+            color: #334155;
+            font-weight: 600;
+            width: 30%;
+        }
+
+        /* ------------------------------------------------------------- */
+        /* PRINT STYLING ARCHITECTURE - GUARANTEED NON-BLANK PRINT AREA  */
+        /* ------------------------------------------------------------- */
+        #print-area {
+            display: none !important;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 12mm 15mm;
+        }
+
+        @media print {
+            /* Hide EVERYTHING in body except #print-area */
+            body > *:not(#print-area) {
+                display: none !important;
+            }
+
+            body, html {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+            }
+
+            #print-area {
+                display: block !important;
+                visibility: visible !important;
+                position: relative !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+
+            .print-header {
+                text-align: center;
+                border-bottom: 2px solid #000000;
+                padding-bottom: 12px;
+                margin-bottom: 18px;
+            }
+
+            .print-header h2 {
+                font-size: 16pt;
+                font-weight: bold;
+                margin-bottom: 4px;
+            }
+
+            .print-header p {
+                font-size: 11pt;
+                color: #333;
+            }
+
+            .print-section-title {
+                font-size: 12pt;
+                font-weight: bold;
+                margin: 16px 0 8px;
+                border-bottom: 1px solid #666;
+                padding-bottom: 4px;
+            }
+
+            table.print-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                margin-bottom: 16px !important;
+            }
+
+            table.print-table th, table.print-table td {
+                border: 1px solid #000000 !important;
+                color: #000000 !important;
+                padding: 7px 10px !important;
+                font-size: 10pt !important;
+                text-align: right !important;
+            }
+
+            table.print-table th {
+                background-color: #f1f5f9 !important;
+                font-weight: bold !important;
+                width: 28%;
+            }
+
+            .print-summary-box {
+                border: 1px solid #000000;
+                padding: 10px 14px;
+                margin-top: 14px;
+                background-color: #f8fafc !important;
+                font-size: 10.5pt;
+                line-height: 1.8;
+            }
+
+            .print-signatures {
+                margin-top: 45px;
+                display: flex !important;
+                justify-content: space-between !important;
+                page-break-inside: avoid !important;
+            }
+
+            .print-sig-box {
+                width: 30%;
+                text-align: center;
+                font-size: 10pt;
+                line-height: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                position: static;
+            }
+            .step-nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+            .step-btn {
+                padding: 8px;
+                font-size: 11px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .money-row {
+                grid-template-columns: 1fr 110px 38px;
+            }
+        }
+    
+        .signature-container {
+            border: 2px dashed #2563eb;
+            border-radius: 12px;
+            padding: 16px;
+            background: #fafafa;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .signature-canvas {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: crosshair;
+            touch-action: none;
+            width: 100%;
+            max-width: 500px;
+            height: 160px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        input.invalid, select.invalid, textarea.invalid {
+            border-color: #dc2626 !important;
+            background-color: #fef2f2 !important;
+        }
+
+
+        /* Access gate: a simple first-stage allow-list for the no-server version */
+        #access-gate { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 20px; background: rgba(15, 23, 42, .94); }
+        #access-gate[hidden] { display: none !important; }
+        .access-card { width: min(100%, 440px); background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+        .access-card h2 { color: #1e40af; font-size: 21px; margin-bottom: 8px; }
+        .access-card p { color: #64748b; font-size: 13px; margin-bottom: 18px; }
+        .access-card label { display: block; font-weight: 700; margin: 12px 0 6px; }
+        .access-card input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 15px; }
+        #access-message { min-height: 24px; margin-top: 12px; font-size: 13px; font-weight: 700; color: #dc2626; }
+        .access-note { margin-top: 14px; padding: 10px; border-radius: 9px; background: #fffbeb; color: #92400e; font-size: 11px; line-height: 1.8; }
+        @media (max-width: 760px) { .container { grid-template-columns: 1fr; } aside { position: static; } }
+
+</style>
+</head>
+<body>
+
+<div id="access-gate" role="dialog" aria-modal="true" aria-labelledby="access-title">
+  <div class="access-card">
+    <div style="font-size:30px;margin-bottom:8px">🔐</div>
+    <h2 id="access-title">ورود به حرکت‌یار</h2>
+    <p>این نسخه فقط برای افراد تأییدشده فعال است. لطفاً نام و شماره دانشجویی خود را وارد کنید.</p>
+    <label for="access-name">نام و نام خانوادگی</label>
+    <input id="access-name" type="text" autocomplete="name" placeholder="نام مجاز را وارد کنید">
+    <label for="access-student-no">شماره دانشجویی</label>
+    <input id="access-student-no" type="text" inputmode="numeric" autocomplete="off" placeholder="شماره دانشجویی">
+    <button id="access-submit" type="button" class="btn btn-primary" style="width:100%;margin-top:18px">بررسی و ورود</button>
+    <div id="access-message" aria-live="polite"></div>
+    <div class="access-note">فهرست مجاز فعلی: اکبر — شماره دانشجویی ۰. این کنترل در نسخه بدون سرور، مانع اولیه است و احراز هویت امن و غیرقابل‌دورزدن محسوب نمی‌شود.</div>
+  </div>
+</div>
+
+<header>
+    <div class="badge">ایتا برنامک (Eitaa MiniApp)</div>
+    <h1>حرکت‌یار | ثبت پیش‌طرح انجمن‌های علمی</h1>
+    <p>فرم رسمی شماره ۴ ثبت، ارزیابی و دریافت نظر کارشناسی برای فعالیت‌های علمی دانشجویی</p>
+    <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:10px 16px; margin:12px auto 0; max-width:600px; font-size:13px; color:#3730a3; font-weight:600; text-align:center;">📬 گیرنده مستقیم پیش‌طرح: کارشناس انجمن‌های علمی دانشجویی (آیدی ایتا: <strong>@sedmaref</strong>)</div>
+</header>
+
+<div class="container">
+    <aside class="no-print">
+        <h3>
+            <span>مراحل تکمیل</span>
+            <small id="progress-percent" style="color: var(--primary); font-size: 12px;">۲۰٪</small>
+        </h3>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <nav class="step-nav" id="step-nav">
+            <button class="step-btn active" data-step="0">
+                <span class="step-num">۱</span>
+                <span>مشخصات طرح</span>
+            </button>
+            <button class="step-btn" data-step="1">
+                <span class="step-num">۲</span>
+                <span>عوامل و نیازها</span>
+            </button>
+            <button class="step-btn" data-step="2">
+                <span class="step-num">۳</span>
+                <span>هزینه‌ها</span>
+            </button>
+            <button class="step-btn" data-step="3">
+                <span class="step-num">۴</span>
+                <span>درآمدها</span>
+            </button>
+            <button class="step-btn" data-step="4">
+                <span class="step-num">۵</span>
+                <span>امضا و ارسال به @sedmaref</span>
+            </button>
+        </nav>
+        <div class="notice-box notice-info" style="margin-top: 16px; font-size: 12px;">
+            📌 <strong>راهنما:</strong> اطلاعات فرم در همین مرورگر به‌صورت خودکار نگهداری می‌شوند. با کلیک روی دکمه «چاپ / ذخیره PDF» در هر مرحله، برگه رسمی آماده چاپ خواهد بود.
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="printDocument()" style="width:100%; margin-top:10px;">
+            🖨️ پرینت فوری / PDF
+        </button>
+    </aside>
+
+    <main>
+        <!-- Step 1: Specifications -->
+        <section class="step-content active" id="step-0">
+            <h2>۱. مشخصات کلی طرح</h2>
+            <p class="description">اطلاعات اولیه، موضوع و زمان‌بندی دقیق برنامه را مشخص فرمایید.</p>
+            
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label for="society">نام انجمن علمی دانشجویی <span class="required">*</span></label>
+                    <input type="text" id="society" placeholder="مثلاً: انجمن علمی مهندسی کامپیوتر">
+                </div>
+                <div class="form-group full">
+                    <label for="title">عنوان طرح / فعالیت <span class="required">*</span></label>
+                    <input type="text" id="title" placeholder="عنوان کوتاه، روشن و دقیق برنامه">
+                </div>
+                <div class="form-group">
+                    <label for="competition">حوزه رقابتی جشنواره حرکت</label>
+                    <input type="text" id="competition" placeholder="در صورت ارتباط با جشنواره">
+                </div>
+                <div class="form-group">
+                    <label for="level">سطح برگزاری</label>
+                    <select id="level">
+                        <option value="">انتخاب کنید...</option>
+                        <option value="دانشکده">دانشکده‌ای</option>
+                        <option value="دانشگاه">دانشگاهی</option>
+                        <option value="استانی">استانی</option>
+                        <option value="منطقه‌ای">منطقه‌ای</option>
+                        <option value="ملی">ملی</option>
+                        <option value="بین‌المللی">بین‌المللی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="start">تاریخ شروع</label>
+                    <input type="date" id="start">
+                </div>
+                <div class="form-group">
+                    <label for="end">تاریخ خاتمه</label>
+                    <input type="date" id="end">
+                </div>
+                <div class="form-group">
+                    <label for="schedule">زمان و روزهای برگزاری</label>
+                    <input type="text" id="schedule" placeholder="مثلاً: دوشنبه‌ها ساعت ۱۰ الی ۱۲">
+                </div>
+                <div class="form-group">
+                    <label for="sessions">تعداد جلسات</label>
+                    <input type="number" id="sessions" min="1" value="1">
+                </div>
+                <div class="form-group full">
+                    <label for="venue">محل یا بستر برگزاری</label>
+                    <input type="text" id="venue" placeholder="نام سالن، تالار، آمفی‌تئاتر یا بستر آنلاین (ایتا/سامانه دانشگاه)">
+                </div>
+                <div class="form-group">
+                    <label for="minAudience">حداقل مخاطبان پیش‌بینی‌شده</label>
+                    <input type="number" id="minAudience" min="0" placeholder="مثلاً ۲۰">
+                </div>
+                <div class="form-group">
+                    <label for="maxAudience">حداکثر ظرفیت مخاطبان</label>
+                    <input type="number" id="maxAudience" min="0" placeholder="مثلاً ۱۰۰">
+                </div>
+                <div class="form-group full">
+                    <label for="purpose">هدف و ضرورت اجرای طرح</label>
+                    <textarea id="purpose" placeholder="کدام مسئله یا خلاء آموزشی/پژوهشی پاسخ داده می‌شود؟ خروجی ملموس برای دانشجو چیست؟"></textarea>
+                    <span class="hint">این توضیحات جهت ارزیابی دقیق‌تر توسط شورای دبیران و کارشناسان استفاده می‌شود.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Executive Agents -->
+        <section class="step-content" id="step-1">
+            <h2>۲. عوامل اجرایی و نیازمندی‌ها</h2>
+            <p class="description">مشخصات مدرسان، سخنرانان و هماهنگی‌های دفتری مورد نیاز را وارد کنید.</p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="speaker">نام و نام خانوادگی مدرس / سخنران / سرپرست</label>
+                    <input type="text" id="speaker">
+                </div>
+                <div class="form-group">
+                    <label for="affiliation">وابستگی سازمانی / دانشگاهی</label>
+                    <select id="affiliation">
+                        <option value="">انتخاب کنید...</option>
+                        <option value="داخل دانشگاه">استاد / دانشجوی داخل دانشگاه</option>
+                        <option value="خارج از دانشگاه">مدعو / مهمان خارج از دانشگاه</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expertise">شغل / تخصص علمی</label>
+                    <input type="text" id="expertise">
+                </div>
+                <div class="form-group">
+                    <label for="phone">شماره همراه مدرس/سخنران</label>
+                    <input type="text" id="phone" placeholder="۰۹XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label for="studentNo">شماره دانشجویی (در صورت شمول)</label>
+                    <input type="text" id="studentNo">
+                </div>
+                <div class="form-group">
+                    <label for="nationalId">کد ملی (جهت هماهنگی حراست/اداری)</label>
+                    <input type="text" id="nationalId">
+                </div>
+                <div class="form-group full">
+                    <label for="requests">امکانات درخواستی از دفتر انجمن‌های علمی</label>
+                    <textarea id="requests" placeholder="مثلاً: رزرو تالار، تجهیزات صوت و تصویر، سیستم پذیرایی، مجوز ورود مدعوین و..."></textarea>
+                </div>
+                <div class="form-group full">
+                    <label for="team">اعضای تیم اجرایی و شرح مسئولیت‌ها</label>
+                    <textarea id="team" placeholder="نام و نام خانوادگی — مسئولیت — وظیفه اصلی (هر نفر در یک سطر)"></textarea>
+                </div>
+            </div>
+            
+            <div class="notice-box notice-warning">
+                ⚠️ <strong>تذکر امنیتی:</strong> کدملی و شماره تماس صرفاً جهت صدور مجوزهای اداری در سامانه قرار می‌گیرد و محرمانه خواهد بود.
+            </div>
+        </section>
+
+        <!-- Step 3: Expenses -->
+        <section class="step-content" id="step-2">
+            <h2>۳. برآورد هزینه‌های طرح</h2>
+            <p class="description">تمام مبالغ را به <strong>ریال</strong> وارد کنید. امکان اضافه یا حذف ردیف‌های هزینه وجود دارد.</p>
+
+            <div id="costs-container" class="money-table"></div>
+
+            <button type="button" class="btn btn-secondary" onclick="addCostRow()">
+                ➕ افزودن ردیف هزینه جدید
+            </button>
+
+            <div class="total-box" style="margin-top: 16px;">
+                <span>مجموع برآورد هزینه‌ها:</span>
+                <span id="cost-total-display" style="color: var(--danger);">۰ ریال</span>
+            </div>
+
+            <div class="form-group full" style="margin-top: 16px;">
+                <label for="costNotes">مبنا و توضیحات برآورد هزینه</label>
+                <textarea id="costNotes" placeholder="پیش‌فاکتور، استعلام قیمت یا شیوه محاسبه هزینه‌ها را شرح دهید."></textarea>
+            </div>
+        </section>
+
+        <!-- Step 4: Income -->
+        <section class="step-content" id="step-3">
+            <h2>۴. برآورد درآمدهای طرح</h2>
+            <p class="description">منابع مالی احتمالی (حق ثبت‌نام یا حامی مالی) را ثبت کنید.</p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fee">مبلغ ثبت‌نام هر نفر (ریال)</label>
+                    <input type="number" id="fee" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="registrants">تعداد پیش‌بینی‌شده ثبت‌نام‌کنندگان</label>
+                    <input type="number" id="registrants" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="sponsor">مبلغ حمایت مالی / اسپانسرینگ (ریال)</label>
+                    <input type="number" id="sponsor" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="sponsorName">نام یا وضعیت حامی مالی</label>
+                    <input type="text" id="sponsorName" placeholder="مثلاً: شرکت X (در حال مذاکره)">
+                </div>
+                <div class="form-group full">
+                    <label for="incomeNotes">توضیحات تکمیلی درآمدها</label>
+                    <textarea id="incomeNotes" placeholder="سایر شرایط درآمدی یا نحوه اخذ هزینه‌ها"></textarea>
+                </div>
+            </div>
+
+            <div class="total-box" style="margin-top: 16px;">
+                <span>مجموع درآمد پیش‌بینی‌شده:</span>
+                <span id="income-total-display" style="color: var(--success);">۰ ریال</span>
+            </div>
+
+            <div class="notice-box notice-info" id="balance-box" style="margin-top: 16px;">
+                تراز مالی پیش‌بینی‌شده: در حال محاسبه...
+            </div>
+        </section>
+
+        <!-- Step 5: Review & Submit -->
+        <section class="step-content" id="step-4">
+            <h2>۵. بازبینی نهایی و ارسال به ایتا</h2>
+            <p class="description">لطفاً خلاصه پیش‌طرح خود را بررسی کرده و سپس روی «ارسال نهایی به ایتا» کلیک فرمایید.</p>
+
+            <div id="validation-box" class="notice-box notice-warning">
+                در حال بررسی صحت اطلاعات...
+            </div>
+
+            <div class="preview-card" id="preview-content"></div>
+
+            <div class="signature-container">
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; color: var(--primary);">
+                    ✍️ <strong>امضای دیجیتال متقاضی (دبیر انجمن) <span style="color:red;">*</span></strong>
+                </label>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                    تصویر امضای خود را (PNG یا JPG) انتخاب کنید. امضا به‌صورت تصویر در فایل نهایی درج می‌شود؛ نیازی به رسم امضا نیست.
+                </p>
+                <input id="signature-file" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:100%; margin:0 auto; display:block;">
+                <div style="margin-top:12px; min-height:70px;">
+                    <img id="signature-preview" alt="پیش‌نمایش امضای متقاضی" style="display:none; max-width:260px; max-height:110px; object-fit:contain; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:6px;">
+                </div>
+                <button type="button" class="btn btn-secondary" id="remove-signature" style="font-size:12px; padding:6px 14px; margin-top:8px;">حذف تصویر امضا</button>
+                <div id="signature-status" style="font-size:12px; font-weight:600; margin-top:6px; color:var(--danger);">
+                    ⚠️ تصویر امضا انتخاب نشده است.
+                </div>
+            </div>
+
+
+            <div class="actions-bar no-print" style="border-top: none; padding-top: 0;">
+                <button type="button" class="btn btn-success" onclick="sendToEitaaDirectly()" style="font-size: 14px; padding: 12px 24px;">
+                    🚀 آماده‌سازی فایل و رفتن به گفت‌وگوی کارشناس
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="printDocument()">
+                    🖨️ چاپ / خروجی PDF
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="copyTextSummary()">
+                    📋 کپی متن کامل طرح
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="actions-bar no-print">
+            <button type="button" class="btn btn-secondary" id="btn-prev" onclick="navigateStep(-1)" disabled>
+                مرحله قبل
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next" onclick="navigateStep(1)">
+                مرحله بعد
+            </button>
+        </div>
+    </main>
+</div>
+
+<!-- DEDICATED PRINT CONTAINER (ALWAYS RENDERED DIRECTLY UNDER BODY) -->
+<div id="print-area"></div>
+
+<script>
+'use strict';
+let currentStep = 0;
+let signatureDataUrl = '';
+let authorizedApplicant = null;
+let recordId = '';
+let submittedAt = '';
+let appInitialized = false;
+const AUTHORIZED_USERS = [{ name: 'اکبر', studentNo: '0' }];
+const STORAGE_KEY = 'harekatyar_form_v6';
+const defaultCostCategories = [
+  'طراحی پوستر / ساخت کلیپ تبلیغاتی', 'حق‌الزحمه مدرس / سخنران / راننده',
+  'صدور گواهی / لوح تقدیر / تندیس', 'ایاب و ذهاب و حمل‌ونقل',
+  'جوایز و هدایای برندگان', 'تجهیزات، ابزار و لوازم مصرفی',
+  'پذیرایی از شرکت‌کنندگان و مدعوین', 'سایر هزینه‌های غیرپیش‌بینی‌شده'
+];
+const $ = id => document.getElementById(id);
+const money = n => Number(n || 0).toLocaleString('fa-IR') + ' ریال';
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('access-submit').addEventListener('click', authorizeApplicant);
+  $('access-student-no').addEventListener('keydown', e => { if (e.key === 'Enter') authorizeApplicant(); });
+  $('access-name').addEventListener('keydown', e => { if (e.key === 'Enter') $('access-student-no').focus(); });
+  $('access-name').focus();
+});
+
+function normalizeDigits(value) {
+  return String(value || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+}
+function normalizeName(value) {
+  return String(value || '').trim().replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک').replace(/\s+/g, ' ');
+}
+function authorizeApplicant() {
+  const name = normalizeName($('access-name').value);
+  const studentNo = normalizeDigits($('access-student-no').value);
+  const match = AUTHORIZED_USERS.find(user => normalizeName(user.name) === name && normalizeDigits(user.studentNo) === studentNo);
+  if (!match) {
+    $('access-message').textContent = 'مشخصات واردشده در فهرست افراد مجاز وجود ندارد.';
+    return;
+  }
+  authorizedApplicant = { name: match.name, studentNo: String(match.studentNo) };
+  $('access-gate').hidden = true;
+  initializeApp();
+}
+function ensureAuthorized() {
+  if (authorizedApplicant) return true;
+  alert('ابتدا باید با مشخصات فرد مجاز وارد شوید.');
+  $('access-gate').hidden = false;
+  return false;
+}
+function initializeApp() {
+  if (appInitialized) return;
+  appInitialized = true;
+  const wa = window.Eitaa?.WebApp;
+  try { wa?.ready(); wa?.expand(); } catch(e) { console.warn('Eitaa SDK:', e); }
+  const restored = loadSavedData();
+  if (!restored) defaultCostCategories.forEach(name => addCostRow(name, ''));
+  bindEvents();
+  renderStep();
+  updateCalculations();
+  updateAllPrintViews();
+}
+
+function bindEvents() {
+  document.querySelectorAll('input[id],select[id],textarea[id]').forEach(el => {
+    el.addEventListener('input', onFormChange);
+    el.addEventListener('change', onFormChange);
+  });
+  $('fee').addEventListener('input', updateCalculations);
+  $('registrants').addEventListener('input', updateCalculations);
+  $('sponsor').addEventListener('input', updateCalculations);
+  $('signature-file').addEventListener('change', handleSignatureFile);
+  $('remove-signature').addEventListener('click', clearSignature);
+  document.querySelectorAll('.step-btn').forEach(btn => btn.addEventListener('click', () => {
+    const target = Number(btn.dataset.step);
+    if (target > currentStep && !validateStep(currentStep)) return;
+    currentStep = target; renderStep();
+  }));
+  $('btn-prev').addEventListener('click', () => navigateStep(-1));
+  $('btn-next').addEventListener('click', () => navigateStep(1));
+  document.querySelectorAll('[onclick]').forEach(el => {
+    // Existing inline handlers are retained for print/copy and dynamic cost rows.
+  });
+}
+function onFormChange() { saveData(); updateCalculations(); updateAllPrintViews(); }
+function navigateStep(dir) {
+  if (dir > 0 && !validateStep(currentStep)) return;
+  currentStep = Math.max(0, Math.min(4, currentStep + dir)); renderStep();
+}
+function renderStep() {
+  document.querySelectorAll('.step-content').forEach((el,i) => el.classList.toggle('active', i===currentStep));
+  document.querySelectorAll('.step-btn').forEach((el,i) => {
+    el.classList.toggle('active', i===currentStep); el.classList.toggle('completed', i<currentStep);
+  });
+  const pct = ((currentStep+1)*20)+'%';
+  $('progress-bar').style.width=pct; $('progress-percent').textContent=pct;
+  $('btn-prev').disabled=currentStep===0; $('btn-next').style.display=currentStep===4?'none':'inline-flex';
+  updateAllPrintViews();
+}
+function addCostRow(description='', amount='') {
+  const row=document.createElement('div'); row.className='money-row';
+  const desc=document.createElement('input'); desc.type='text'; desc.className='cost-desc'; desc.placeholder='شرح هزینه'; desc.value=description;
+  const amt=document.createElement('input'); amt.type='number'; amt.className='cost-amount'; amt.placeholder='مبلغ (ریال)'; amt.min='0'; amt.value=amount;
+  const del=document.createElement('button'); del.type='button'; del.className='btn-remove'; del.title='حذف ردیف'; del.textContent='×'; del.addEventListener('click',()=>{row.remove();onFormChange();});
+  desc.addEventListener('input',onFormChange); amt.addEventListener('input',onFormChange);
+  row.append(desc,amt,del); $('costs-container').appendChild(row); updateCalculations();
+}
+function removeCostRow(btn) { btn.closest('.money-row')?.remove(); onFormChange(); }
+function calculateExpenses() {
+  return [...document.querySelectorAll('.cost-amount')].reduce((sum,el)=>sum+Math.max(0,Number(el.value)||0),0);
+}
+function calculateIncome() {
+  return Math.max(0,Number($('fee').value)||0)*Math.max(0,Number($('registrants').value)||0)+Math.max(0,Number($('sponsor').value)||0);
+}
+function updateCalculations() {
+  const expenses=calculateExpenses(), income=calculateIncome(), net=income-expenses;
+  $('cost-total-display').textContent=money(expenses); $('income-total-display').textContent=money(income);
+  const box=$('balance-box');
+  box.className='notice-box '+(net>=0?'notice-success':'notice-warning');
+  box.textContent=net>=0?`تراز مالی: مازاد پیش‌بینی‌شده ${money(net)} است.`:`تراز مالی: کسری پیش‌بینی‌شده ${money(Math.abs(net))} است.`;
+  return {expenses,income,net};
+}
+function getFormDataPayload() {
+  const payload={};
+  document.querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{ if(el.id!=='signature-file') payload[el.id]=String(el.value||'').trim(); });
+  payload.expenses=[...document.querySelectorAll('.money-row')].map(row=>({description:row.querySelector('.cost-desc').value.trim(),amount:Number(row.querySelector('.cost-amount').value)||0}));
+  const sums=updateCalculations(); payload.totalExpenses=sums.expenses; payload.totalIncome=sums.income; payload.netBalance=sums.net;
+  payload.signatureImg=signatureDataUrl;
+  payload.applicantName=authorizedApplicant?.name || '';
+  payload.applicantStudentNo=authorizedApplicant?.studentNo || '';
+  payload.recordId=recordId || 'پس از ثبت نهایی ایجاد می‌شود';
+  payload.submittedAt=submittedAt || 'پس از ثبت نهایی';
+  return payload;
+}
+function validateStep(step) {
+  const section=$('step-'+step); let missing=[];
+  if(step===0) {
+    ['society','title','competition','level','start','end','schedule','sessions','venue','minAudience','maxAudience','purpose'].forEach(id=>checkRequired(id,missing));
+  } else if(step===1) {
+    ['speaker','affiliation','expertise','phone','studentNo','nationalId','requests','team'].forEach(id=>checkRequired(id,missing));
+  } else if(step===2) {
+    document.querySelectorAll('.money-row').forEach((row,i)=>{
+      const d=row.querySelector('.cost-desc'), a=row.querySelector('.cost-amount');
+      [d,a].forEach(el=>el.classList.remove('invalid'));
+      if(!d.value.trim()||a.value===''||Number(a.value)<0){missing.push(`ردیف هزینه ${i+1}`); if(!d.value.trim())d.classList.add('invalid'); if(a.value===''||Number(a.value)<0)a.classList.add('invalid');}
+    }); checkRequired('costNotes',missing);
+  } else if(step===3) {
+    ['fee','registrants','sponsor','sponsorName','incomeNotes'].forEach(id=>checkRequired(id,missing));
+  } else if(step===4) {
+    missing=validateAllFieldsStrictly();
+  }
+  if(missing.length){
+    const msg='برای ادامه، این موارد را تکمیل کنید:\n• '+missing.join('\n• ');
+    if(window.Eitaa?.WebApp?.showAlert) window.Eitaa.WebApp.showAlert(msg); else alert(msg);
+    const first=section.querySelector('.invalid'); first?.scrollIntoView({behavior:'smooth',block:'center'});
+    return false;
+  }
+  return true;
+}
+function checkRequired(id,missing) {
+  const el=$(id); if(!el)return; el.classList.remove('invalid');
+  if(!String(el.value||'').trim()){el.classList.add('invalid'); const label=el.closest('.form-group')?.querySelector('label')?.innerText.replace('*','').trim()||id; missing.push(label);}
+}
+function validateAllFieldsStrictly() {
+  let missing=[];
+  ['society','title','competition','level','start','end','schedule','sessions','venue','minAudience','maxAudience','purpose',
+   'speaker','affiliation','expertise','phone','studentNo','nationalId','requests','team','costNotes','fee','registrants','sponsor','sponsorName','incomeNotes'].forEach(id=>checkRequired(id,missing));
+  document.querySelectorAll('.money-row').forEach((row,i)=>{
+    const d=row.querySelector('.cost-desc'),a=row.querySelector('.cost-amount');
+    if(!d.value.trim()||a.value===''||Number(a.value)<0){missing.push('ردیف هزینه '+(i+1));d.classList.toggle('invalid',!d.value.trim());a.classList.toggle('invalid',a.value===''||Number(a.value)<0);}
+  });
+  if($('start').value && $('end').value && $('end').value < $('start').value) { missing.push('تاریخ خاتمه باید بعد از تاریخ شروع باشد'); $('end').classList.add('invalid'); }
+  if($('minAudience').value!=='' && $('maxAudience').value!=='' && Number($('minAudience').value)>Number($('maxAudience').value)) { missing.push('حداقل مخاطب نمی‌تواند از حداکثر ظرفیت بیشتر باشد'); $('minAudience').classList.add('invalid'); $('maxAudience').classList.add('invalid'); }
+  if(!signatureDataUrl) missing.push('تصویر امضای متقاضی');
+  const box=$('validation-box'); if(box){box.className='notice-box '+(missing.length?'notice-warning':'notice-success');box.textContent=missing.length?'موارد ناقص: '+missing.join('، '):'تمام بخش‌های فرم و تصویر امضا تکمیل شده‌اند.';}
+  return missing;
+}
+function handleSignatureFile(event) {
+  const file=event.target.files?.[0]; if(!file)return;
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)){alert('فقط تصویر PNG، JPG یا WEBP مجاز است.');event.target.value='';return;}
+  if(file.size>3*1024*1024){alert('حجم تصویر امضا باید کمتر از ۳ مگابایت باشد.');event.target.value='';return;}
+  const reader=new FileReader(); reader.onload=()=>{
+    signatureDataUrl=String(reader.result); $('signature-preview').src=signatureDataUrl; $('signature-preview').style.display='inline-block';
+    $('signature-status').textContent='تصویر امضا با موفقیت انتخاب شد.'; $('signature-status').style.color='var(--success)'; saveData(); updateAllPrintViews();
+  }; reader.readAsDataURL(file);
+}
+function clearSignature(){signatureDataUrl='';$('signature-file').value='';$('signature-preview').removeAttribute('src');$('signature-preview').style.display='none';$('signature-status').textContent='تصویر امضا انتخاب نشده است.';$('signature-status').style.color='var(--danger)';saveData();updateAllPrintViews();}
+function saveData(){try{const p=getFormDataPayload();localStorage.setItem(STORAGE_KEY,JSON.stringify(p));}catch(e){console.warn('ذخیره خودکار انجام نشد:',e);}}
+function loadSavedData(){try{
+  const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return false;const p=JSON.parse(raw);
+  Object.keys(p).forEach(id=>{const el=$(id);if(el && !['signatureImg','expenses'].includes(id))el.value=p[id]??'';});
+  $('costs-container').innerHTML='';(p.expenses?.length?p.expenses:defaultCostCategories.map(description=>({description,amount:''}))).forEach(e=>addCostRow(e.description,e.amount??''));
+  if(p.signatureImg){signatureDataUrl=p.signatureImg;$('signature-preview').src=signatureDataUrl;$('signature-preview').style.display='inline-block';$('signature-status').textContent='تصویر امضا بازیابی شد.';$('signature-status').style.color='var(--success)';}
+  return true;
+}catch(e){console.warn('بازیابی اطلاعات ناموفق بود:',e);return false;}}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updateAllPrintViews(){
+  const d=getFormDataPayload();
+  const required=[['نام انجمن',d.society],['عنوان طرح',d.title],['محل برگزاری',d.venue],['تاریخ شروع',d.start]];
+  const missing=required.filter(x=>!x[1]).map(x=>x[0]);
+  $('preview-content').innerHTML=`<h3>پیش‌نویس پیش‌طرح فعالیت علمی (فرم شماره ۴)</h3><table class="data-table"><tbody>
+  ${[['نام انجمن علمی',d.society],['عنوان طرح',d.title],['حوزه رقابتی',d.competition],['سطح برگزاری',d.level],['تاریخ شروع',d.start],['تاریخ خاتمه',d.end],['زمان‌بندی',d.schedule],['تعداد جلسات',d.sessions],['محل برگزاری',d.venue],['حداقل مخاطب',d.minAudience],['حداکثر ظرفیت',d.maxAudience],['هدف و ضرورت',d.purpose],['مدرس/سخنران',d.speaker],['وابستگی',d.affiliation],['تخصص',d.expertise],['شماره همراه',d.phone],['شماره دانشجویی',d.studentNo],['کد ملی',d.nationalId],['امکانات درخواستی',d.requests],['تیم اجرایی',d.team],['مبنای هزینه‌ها',d.costNotes],['هزینه ثبت‌نام هر نفر',d.fee],['تعداد ثبت‌نام‌کنندگان',d.registrants],['حمایت مالی',d.sponsor],['نام حامی',d.sponsorName],['توضیحات درآمد',d.incomeNotes]].map(x=>`<tr><th>${escapeHtml(x[0])}</th><td>${escapeHtml(x[1]||'—')}</td></tr>`).join('')}
+  </tbody></table><h4>ریز هزینه‌ها</h4><table class="data-table"><tbody>${d.expenses.map((x,i)=>`<tr><th>${i+1}. ${escapeHtml(x.description)}</th><td>${money(x.amount)}</td></tr>`).join('')}<tr><th>مجموع هزینه</th><td>${money(d.totalExpenses)}</td></tr></tbody></table><p>مجموع درآمد: ${money(d.totalIncome)} | تراز: ${money(d.netBalance)}</p>`;
+  const box=$('validation-box');if(box){box.className='notice-box '+(missing.length?'notice-warning':'notice-info');box.textContent=missing.length?'برای تکمیل بازبینی، اطلاعات پایه را بررسی کنید: '+missing.join('، '):'اطلاعات پایه ثبت شده است؛ تکمیل تمام فیلدها هنگام ارسال کنترل می‌شود.';}
+  $('print-area').innerHTML=buildDocumentHtml(d,true);
+}
+function buildDocumentHtml(d,forPrint=false){
+  const rows=[['society','نام انجمن علمی',d.society],['title','عنوان طرح / فعالیت',d.title],['competition','حوزه رقابتی جشنواره حرکت',d.competition],['level','سطح برگزاری',d.level],['start','تاریخ شروع',d.start],['end','تاریخ خاتمه',d.end],['schedule','زمان و روزهای برگزاری',d.schedule],['sessions','تعداد جلسات',d.sessions],['venue','محل یا بستر برگزاری',d.venue],['minAudience','حداقل مخاطبان',d.minAudience],['maxAudience','حداکثر مخاطبان',d.maxAudience],['purpose','هدف و ضرورت',d.purpose],['speaker','مدرس / سخنران / سرپرست',d.speaker],['affiliation','وابستگی سازمانی',d.affiliation],['expertise','شغل / تخصص علمی',d.expertise],['phone','شماره همراه',d.phone],['studentNo','شماره دانشجویی مدرس (در صورت شمول)',d.studentNo],['nationalId','کد ملی',d.nationalId],['requests','امکانات درخواستی',d.requests],['team','اعضای تیم اجرایی',d.team],['costNotes','مبنای برآورد هزینه',d.costNotes],['fee','مبلغ ثبت‌نام هر نفر',money(d.fee)],['registrants','تعداد ثبت‌نام‌کنندگان',d.registrants],['sponsor','حمایت مالی / اسپانسرینگ',money(d.sponsor)],['sponsorName','نام یا وضعیت حامی',d.sponsorName],['incomeNotes','توضیحات درآمدها',d.incomeNotes]];
+  const safe=escapeHtml;
+  const fourColTable=(items)=>{let out='';for(let i=0;i<items.length;i+=2){const a=items[i],b=items[i+1];out+=`<tr><th>${safe(a[1])}</th><td data-edit-value="${a[0]}">${safe(a[2]||'—')}</td>${b?`<th>${safe(b[1])}</th><td data-edit-value="${b[0]}">${safe(b[2]||'—')}</td>`:'<th></th><td></td>'}</tr>`;}return `<table class="four-col"><tbody>${out}</tbody></table>`;};
+  const costRows=d.expenses.map((e,i)=>`<tr><td>${i+1}</td><td>${safe(e.description)}</td><td>${money(e.amount)}</td></tr>`).join('');
+  const editControls=rows.map(r=>`<label>${safe(r[1])}<textarea data-edit-input="${r[0]}" rows="${['purpose','team','requests','costNotes','incomeNotes'].includes(r[0])?3:1}" placeholder="در صورت نیاز، مقدار اصلاحی را وارد کنید؛ در غیر این صورت خالی بگذارید."></textarea></label>`).join('');
+  const expenseControls=d.expenses.map((e,i)=>`<div class="expense-edit"><label>شرح ردیف ${i+1}<input data-exp-desc="${i}" data-original-desc="${safe(e.description)}" placeholder="بدون تغییر خالی بگذارید"></label><label>مبلغ (ریال)<input data-exp-amount="${i}" data-original-amount="${Number(e.amount)||0}" type="number" min="0" placeholder="بدون تغییر خالی بگذارید"></label></div>`).join('');
+  return `<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پیش‌طرح ${safe(d.title)}</title>
+<style>
+*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;background:#f4f6fb;color:#172033;line-height:1.9;padding:18px}.sheet{max-width:1050px;margin:auto;background:#fff;padding:28px;border:1px solid #ccd5e5;border-radius:12px}h1{text-align:center;color:#1e40af;font-size:21px}h2{font-size:16px;color:#1e40af;border-bottom:1px solid #ccd5e5;padding-bottom:6px;margin-top:24px}table{width:100%;border-collapse:collapse;margin:12px 0 20px;table-layout:fixed}th,td{border:1px solid #cbd5e1;padding:8px;text-align:right;vertical-align:top;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}th{background:#f1f5f9}.four-col th{width:17%}.four-col td{width:33%}.meta{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:12px;margin:18px 0;font-size:13px}.signature{margin-top:24px;text-align:right;display:inline-block;min-width:30%;vertical-align:top}.signature img{max-width:220px;max-height:100px;object-fit:contain;display:block;margin:8px 0}.review-panel{margin-top:30px;padding:18px;border:2px solid #93c5fd;border-radius:12px;background:#f8fbff}.review-panel label{display:block;font-weight:bold;margin:10px 0 5px}.review-panel input,.review-panel select,.review-panel textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:#fff}.review-panel textarea{min-height:42px}.review-panel button{margin:12px 8px 0 0;padding:10px 18px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:bold;cursor:pointer}.review-panel .secondary{background:#475569}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.expense-edit{display:grid;grid-template-columns:2fr 1fr;gap:10px;border-bottom:1px solid #e2e8f0;padding:8px 0}.review-final,.approval-final{margin-top:25px;padding:18px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4}.review-final p,.approval-final p{white-space:pre-wrap;margin:5px 0}.approval-panel{border-color:#a78bfa;background:#faf8ff}.approval-final{border-color:#7c3aed;background:#f5f3ff}.signature-box{display:inline-block;min-width:220px;margin:12px 18px 0 0;vertical-align:top}.signature-box img{display:block;max-width:210px;max-height:95px;object-fit:contain;margin-top:6px}.edit-mode td[data-edit-value]{background:#fffbeb;outline:1px dashed #d97706}.value-original{display:block;color:#475569;font-weight:400}.value-revised,.value-expert{display:block;margin-top:5px;padding:5px 8px;border-right:3px solid #2563eb;background:#eff6ff;color:#1d4ed8;font-weight:800;border-radius:4px}.value-manager{display:block;margin-top:5px;padding:5px 8px;border-right:3px solid #7c3aed;background:#f5f3ff;color:#6d28d9;font-weight:800;border-radius:4px}.value-caption{font-size:10px;color:#64748b;font-weight:700}.review-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.review-edit-grid label{display:block}.review-edit-grid textarea{min-height:42px}.review-final .signature-box{background:#fff;border:1px solid #86efac;border-radius:8px;padding:10px}.approval-panel .review-edit-grid{margin:12px 0}.foot{font-size:11px;color:#64748b;text-align:center;margin-top:25px}@media(max-width:700px){body{padding:5px}.sheet{padding:12px}.edit-grid{grid-template-columns:1fr}.four-col th,.four-col td{padding:5px;font-size:10px}.expense-edit{grid-template-columns:1fr}}@media print{body{background:#fff;padding:0}.sheet{border:0;border-radius:0;padding:0}.review-panel{display:none}tr{break-inside:avoid}}
+</style></head><body><article class="sheet">
+<h1>پیش‌طرح رسمی فعالیت‌های علمی دانشجویی</h1><p style="text-align:center">فرم شماره ۴ | جهت بررسی و اعلام نظر کارشناسی</p>
+<div class="meta"><b>شناسه پیگیری:</b> ${safe(d.recordId)}<br><b>ثبت‌کننده مجاز:</b> ${safe(d.applicantName)}<br><b>شماره دانشجویی ثبت‌کننده:</b> ${safe(d.applicantStudentNo)}<br><b>تاریخ ثبت:</b> ${safe(d.submittedAt)}</div>
+<h2>۱. مشخصات کلی طرح</h2>${fourColTable(rows.slice(0,12))}
+<h2>۲. عوامل اجرایی و نیازمندی‌ها</h2>${fourColTable(rows.slice(12,20))}
+<h2>۳. برآورد هزینه‌ها (ریال)</h2><table><tr><th style="width:10%">ردیف</th><th>شرح هزینه</th><th style="width:25%">مبلغ</th></tr>${costRows}<tr><th colspan="2">مجموع هزینه‌ها</th><td>${money(d.totalExpenses)}</td></tr></table>
+<h2>۴. برآورد درآمدها و تراز مالی</h2>${fourColTable(rows.slice(20))}<p><b>مجموع درآمد:</b> ${money(d.totalIncome)} | <b>تراز مالی:</b> ${money(d.netBalance)} (${d.netBalance>=0?'مازاد':'کسری'})</p>
+<div class="signature-box"><b>امضای متقاضی / دبیر انجمن</b>${d.signatureImg?`<img src="${d.signatureImg}" alt="تصویر امضای متقاضی">`:'<p>تصویر امضا درج نشده است.</p>'}</div>
+<section class="review-panel" id="review-panel"><h2>۵. بخش ویژه بررسی کارشناسی</h2><p>مقادیر اولیه در جدول حفظ می‌شوند. هر تغییری که در باکس‌های زیر وارد کنید، در نسخه کارشناسی کنار مقدار اولیه و با رنگ و قلم متمایز نمایش داده خواهد شد.</p>
+
+<h3>ویرایش اطلاعات طرح</h3><div class="edit-grid">${editControls}</div>
+<h3>ویرایش ردیف‌های هزینه</h3>${expenseControls}
+<label for="reviewStatus">وضعیت بررسی</label><select id="reviewStatus"><option value="در انتظار بررسی">در انتظار بررسی</option><option value="تأیید اولیه">تأیید اولیه</option><option value="نیازمند اصلاح">نیازمند اصلاح</option><option value="ردشده">ردشده</option><option value="تأیید برای ارسال به مدیریت">تأیید برای ارسال به مدیریت</option></select>
+<label for="reviewerName">نام کارشناس</label><input id="reviewerName" type="text" placeholder="نام و نام خانوادگی کارشناس">
+<label for="reviewDate">تاریخ بررسی</label><input id="reviewDate" type="date">
+<label for="reviewGeneral">نظر کلی کارشناس</label><textarea id="reviewGeneral" placeholder="جمع‌بندی نظر کارشناس..."></textarea>
+<label for="reviewSection1">نظر درباره مشخصات و ضرورت طرح</label><textarea id="reviewSection1"></textarea><label for="reviewSection2">نظر درباره عوامل اجرایی و نیازمندی‌ها</label><textarea id="reviewSection2"></textarea><label for="reviewSection3">نظر درباره هزینه‌ها</label><textarea id="reviewSection3"></textarea><label for="reviewSection4">نظر درباره درآمدها و تراز مالی</label><textarea id="reviewSection4"></textarea>
+<label for="review-signature">تصویر امضای کارشناس (PNG/JPG)</label><input id="review-signature" type="file" accept="image/png,image/jpeg,image/webp"><img id="review-signature-preview" alt="پیش‌نمایش امضای کارشناس" style="display:none;max-width:220px;max-height:90px;background:white;padding:5px;border:1px solid #cbd5e1">
+<div id="review-action-status" role="status" aria-live="polite" style="margin:10px 0;padding:10px;border-radius:8px;background:#eef6ff;color:#1e40af;min-height:24px">برای ثبت نسخه، نام کارشناس، تاریخ و تصویر امضا را وارد کنید.</div><button id="review-submit-button" type="button" onclick="saveReviewedCopy(event)">ذخیره نسخه کارشناس و ارسال به مدیریت</button></section>
+<p class="foot">گیرنده مرحله کارشناسی: @sedmaref | نسخه‌های هر مرحله مستقل ذخیره می‌شوند.</p></article>
+<script id="reviewer-script">
+function toggleEditMode(){document.querySelector('.sheet').classList.toggle('edit-mode');document.querySelectorAll('[data-edit-value]').forEach(x=>x.contentEditable=document.querySelector('.sheet').classList.contains('edit-mode'));}
+let expertSignature='';document.getElementById('review-signature').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{expertSignature=String(r.result);const im=document.getElementById('review-signature-preview');im.src=expertSignature;im.style.display='block';};r.readAsDataURL(f);});
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeFilePart(v){return String(v||'').trim().replace(/[\\/:*?"<>|]/g,'-').replaceAll(' ','_').replace(/-+/g,'-').slice(0,70)||'بدون_عنوان';}function proposalFileName(society,title,stage){return 'Harekatyar_'+safeFilePart(society)+'_'+safeFilePart(title)+(stage?'_'+stage:'')+'.html';}
+function saveBlob(html,name){const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+
+function saveReviewedCopy(event){
+ const statusBox=document.getElementById('review-action-status');
+ const showStatus=message=>{if(statusBox)statusBox.textContent=message;};
+ showStatus('کلیک دریافت شد؛ در حال بررسی اطلاعات…');
+ const reviewer=document.getElementById('reviewerName')?.value?.trim()||'',date=document.getElementById('reviewDate')?.value||'',status=document.getElementById('reviewStatus')?.value||'';
+ if(!reviewer||!date||!expertSignature){
+  const missing=[];if(!reviewer)missing.push('نام کارشناس');if(!date)missing.push('تاریخ بررسی');if(!expertSignature)missing.push('تصویر امضای کارشناس');
+  const message='برای ادامه، این موارد را تکمیل کنید: '+missing.join('، ')+'.';showStatus(message);alert(message);return false;
+ }
+ showStatus('اطلاعات کامل است؛ در حال ساخت فایل کارشناسی…');
+ try {
+ // آماده‌سازی پنجره مقصد در همان رویداد کلیک برای کاهش احتمال مسدودشدن popup
+ let eitaaWindow=null;
+ if(status==='تأیید برای ارسال به مدیریت'){try{eitaaWindow=window.open('about:blank','_blank');}catch(e){}}
+ const clone=document.documentElement.cloneNode(true);
+ document.querySelectorAll('[data-edit-input]').forEach(el=>{const target=clone.querySelector('[data-edit-value="'+el.dataset.editInput+'"]');if(target){const original=target.textContent.trim()||'—', revised=el.value.trim();if(revised && revised!==original){target.innerHTML='<span class="value-caption">مقدار ثبت‌شده دبیر</span><span class="value-original">'+esc(original)+'</span><span class="value-caption">مقدار اصلاح‌شده کارشناس</span><span class="value-expert">'+esc(revised)+'</span>';}else{target.textContent=original;}}});
+ const exp=[];document.querySelectorAll('[data-exp-desc]').forEach((el,i)=>{const amountEl=document.querySelector('[data-exp-amount="'+i+'"]');exp.push({description:el.value.trim()||el.dataset.originalDesc||'',amount:amountEl?.value||amountEl?.dataset.originalAmount||'0'});});
+ const costTable=clone.querySelector('h2:nth-of-type(3)+table');if(costTable){const body=costTable.querySelector('tbody')||costTable;const total=body.querySelector('tr:last-child');body.querySelectorAll('tr:not(:first-child):not(:last-child)').forEach(x=>x.remove());exp.forEach((e,i)=>{const tr=clone.ownerDocument.createElement('tr');[String(i+1),e.description,e.amount].forEach(t=>{const td=clone.ownerDocument.createElement('td');td.textContent=t;tr.appendChild(td);});body.insertBefore(tr,total);});const sum=exp.reduce((n,e)=>n+Math.max(0,Number(e.amount)||0),0);const last=body.querySelector('tr:last-child td:last-child');if(last)last.textContent=sum.toLocaleString('fa-IR')+' ریال';}
+ const panel=clone.querySelector('#review-panel');if(panel)panel.remove();clone.querySelector('#reviewer-script')?.remove();const article=clone.querySelector('.sheet');const box=clone.ownerDocument.createElement('section');box.className='review-final';box.innerHTML='<h2>۵. نتیجه بررسی کارشناسی</h2><p><b>وضعیت:</b> '+esc(status)+'</p><p><b>کارشناس:</b> '+esc(reviewer)+'</p><p><b>تاریخ بررسی:</b> '+esc(date)+'</p>';
+ [['نظر کلی','reviewGeneral'],['نظر درباره مشخصات و ضرورت طرح','reviewSection1'],['نظر درباره عوامل اجرایی و نیازمندی‌ها','reviewSection2'],['نظر درباره هزینه‌ها','reviewSection3'],['نظر درباره درآمدها و تراز مالی','reviewSection4']].forEach(([label,id])=>{const p=clone.ownerDocument.createElement('p');const b=clone.ownerDocument.createElement('b');b.textContent=label+': ';p.appendChild(b);p.appendChild(clone.ownerDocument.createTextNode(document.getElementById(id).value.trim()||'—'));box.appendChild(p);});
+ const sig=clone.ownerDocument.createElement('div');sig.className='signature-box';sig.innerHTML='<b>امضای کارشناس</b>';const im=clone.ownerDocument.createElement('img');im.src=expertSignature;im.alt='امضای کارشناس';sig.appendChild(im);box.appendChild(sig);article.appendChild(box);
+ if(status==='تأیید برای ارسال به مدیریت'){const admin=clone.ownerDocument.createElement('section');admin.className='review-panel approval-panel';admin.id='management-panel';admin.innerHTML='<h2>۶. بررسی و تأیید مدیریت انجمن‌های علمی</h2><p><b>مرحله کارشناسی:</b> نتیجه بررسی، نام کارشناس و تصویر امضای او در بخش «نتیجه بررسی کارشناسی» بالاتر از این قسمت ثبت شده است.</p><p>در صورت نیاز، مدیر می‌تواند اصلاحات مستقل خود را وارد کند. اصلاحات مدیریت جدا از مقدار ثبت‌شده دبیر و اصلاحات احتمالی کارشناس نمایش داده می‌شوند؛ برای موارد بدون اصلاح، باکس را خالی بگذارید.</p><h3>ویرایش اطلاعات طرح توسط مدیریت</h3><div id="manager-edit-grid" class="review-edit-grid"></div><label>وضعیت مدیریت</label><select id="managementStatus"><option>در انتظار بررسی مدیریت</option><option>تأیید و آماده بایگانی</option><option>نیازمند اصلاح توسط کارشناس</option><option>رد نهایی</option></select><label>نام و نام خانوادگی مدیر</label><input id="managerName" type="text"><label>تاریخ بررسی مدیریت</label><input id="managerDate" type="date"><label>نظر مدیریت</label><textarea id="managerComment"></textarea><label>تصویر امضای مدیر (PNG/JPG)</label><input id="manager-signature" type="file" accept="image/png,image/jpeg,image/webp"><img id="manager-signature-preview" style="display:none;max-width:220px;max-height:90px"><button type="button" onclick="saveArchiveAndSendToEitaa()">ذخیره نسخه مدیریت و ارسال به @sedmaref</button>';
+ article.appendChild(admin);const mg=admin.querySelector('#manager-edit-grid');document.querySelectorAll('[data-edit-input]').forEach(el=>{const label=el.closest('label')?.childNodes?.[0]?.textContent?.trim()||el.dataset.editInput;const wrap=clone.ownerDocument.createElement('label');wrap.textContent=label;const ta=clone.ownerDocument.createElement('textarea');ta.dataset.managerInput=el.dataset.editInput;ta.placeholder='در صورت نیاز، مقدار اصلاحی مدیریت را وارد کنید؛ در غیر این صورت خالی بگذارید.';ta.value='';wrap.appendChild(ta);mg.appendChild(wrap);});const script=clone.ownerDocument.createElement('script');script.id='management-script';script.textContent=managementScript();article.appendChild(script);}saveBlob('<!doctype html>\\n'+clone.outerHTML,proposalFileName(document.querySelector('[data-edit-value=\"society\"]')?.textContent||'انجمن',document.querySelector('[data-edit-value=\"title\"]')?.textContent||'طرح','کارشناس'));
+ if(status==='تأیید برای ارسال به مدیریت'){
+  const destination='https://eitaa.com/sedmaref';
+  const wa=window.Eitaa?.WebApp;
+  if(wa?.openEitaaLink){if(eitaaWindow){try{eitaaWindow.close();}catch(e){}}wa.openEitaaLink(destination);}
+  else if(eitaaWindow){eitaaWindow.location.href=destination;}
+  else{
+   const link=document.createElement('a');link.href=destination;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent='باز کردن گفت‌وگوی مدیریت در ایتا (@sedmaref)';
+   link.style.cssText='display:block;margin:12px 0;padding:12px;background:#dbeafe;color:#1e40af;border-radius:8px;font-weight:bold;text-align:center';
+   const panel=document.getElementById('review-panel');if(panel)panel.appendChild(link);else document.body.appendChild(link);
+  }
+  alert('نسخه کارشناسی دانلود شد. اکنون فایل HTML دانلودشده را در گفت‌وگوی @sedmaref پیوست و ارسال کنید.');
+ }else if(eitaaWindow){try{eitaaWindow.close();}catch(e){}}
+ showStatus('نسخه کارشناسی ساخته و دانلود شد.');
+ return true;
+ } catch(error) {
+  const message=error&&error.message?error.message:String(error);
+  showStatus('خطا در ذخیره نسخه کارشناسی: '+message);
+  console.error('saveReviewedCopy failed:',error);
+  alert('ذخیره نسخه کارشناسی انجام نشد: '+message);
+  return false;
+ }
+}
+function managementScript(){return String.raw\`function esc(v){const d=document.createElement('span');d.textContent=String(v??'');return d.innerHTML;}
+function saveBlob(html,name){const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+let managerSignature='';
+document.getElementById('manager-signature').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{managerSignature=String(r.result);const im=document.getElementById('manager-signature-preview');im.src=managerSignature;im.style.display='block';};r.readAsDataURL(f);});
+function saveArchiveCopy(){
+ const name=document.getElementById('managerName').value.trim(),date=document.getElementById('managerDate').value,status=document.getElementById('managementStatus').value;
+ if(!name||!date){alert('نام مدیر و تاریخ بررسی الزامی است.');return false;}
+ if(!managerSignature){alert('برای ثبت تصمیم مدیریت، تصویر امضای مدیر الزامی است.');return false;}
+ const clone=document.documentElement.cloneNode(true);
+ document.querySelectorAll('[data-manager-input]').forEach(el=>{const c=clone.querySelector('[data-edit-value="'+el.dataset.managerInput+'"]');if(c){const original=c.querySelector('.value-original')?.textContent?.trim()||c.textContent.trim()||'—';const expertNode=c.querySelector('.value-expert');const expert=expertNode?.textContent?.trim()||original;const manager=el.value.trim();if(manager && manager!==expert){c.textContent='';const cap1=clone.ownerDocument.createElement('span');cap1.className='value-caption';cap1.textContent='مقدار ثبت‌شده دبیر';const old=clone.ownerDocument.createElement('span');old.className='value-original';old.textContent=original;c.append(cap1,old);if(expertNode){const cap2=clone.ownerDocument.createElement('span');cap2.className='value-caption';cap2.textContent='مقدار اصلاح‌شده کارشناس';const expertValue=clone.ownerDocument.createElement('span');expertValue.className='value-expert';expertValue.textContent=expert;c.append(cap2,expertValue);}const cap3=clone.ownerDocument.createElement('span');cap3.className='value-caption';cap3.textContent='مقدار اصلاح‌شده مدیریت';const managerValue=clone.ownerDocument.createElement('span');managerValue.className='value-manager';managerValue.textContent=manager;c.append(cap3,managerValue);}}});
+ const panel=clone.querySelector('#management-panel');if(panel)panel.remove();const oldScript=clone.querySelector('#management-script');if(oldScript)oldScript.remove();
+ const box=clone.ownerDocument.createElement('section');box.className='approval-final';
+ [['وضعیت',status],['مدیر',name],['تاریخ',date],['نظر مدیریت',document.getElementById('managerComment').value.trim()||'—']].forEach(([k,v])=>{const p=clone.ownerDocument.createElement('p');const b=clone.ownerDocument.createElement('b');b.textContent=k+': ';p.append(b,clone.ownerDocument.createTextNode(v));box.appendChild(p);});
+ const sig=clone.ownerDocument.createElement('div');sig.className='signature-box';const label=clone.ownerDocument.createElement('b');label.textContent='امضای مدیر';const im=clone.ownerDocument.createElement('img');im.src=managerSignature;sig.append(label,im);box.appendChild(sig);clone.querySelector('.sheet').appendChild(box);
+ const society=document.querySelector('[data-edit-value="society"]')?.textContent||'انجمن',title=document.querySelector('[data-edit-value="title"]')?.textContent||'طرح';const clean=v=>String(v).replaceAll('/','-').replaceAll(':','-').replaceAll('\\\\','-').trim().replaceAll(' ','_');
+ saveBlob('<!doctype html>\\n'+clone.outerHTML,'Harekatyar_'+clean(society)+'_'+clean(title)+'_بایگانی_نهایی.html');
+ return true;
+}
+function saveArchiveAndSendToEitaa(){
+ // پنجره مقصد را در ابتدای رویداد کلیک باز می‌کنیم تا مسدودکننده popup مانع نشود.
+ let eitaaWindow=null;
+ try{eitaaWindow=window.open('about:blank','_blank');}catch(e){}
+ try{
+  if(saveArchiveCopy()!==true){if(eitaaWindow)eitaaWindow.close();return;}
+  const destination='https://eitaa.com/sedmaref';
+  const wa=window.Eitaa?.WebApp;
+  if(wa?.openEitaaLink){
+   if(eitaaWindow)eitaaWindow.close();
+   wa.openEitaaLink(destination);
+  }else if(eitaaWindow){
+   eitaaWindow.location.href=destination;
+  }else{
+   // fallback قابل کلیک در محیط‌هایی که بازکردن پنجره جدید را مسدود می‌کنند
+   const link=document.createElement('a');link.href=destination;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent='باز کردن گفت‌وگوی ایتا با @sedmaref';
+   link.style.cssText='display:block;margin:12px 0;padding:12px;background:#dbeafe;color:#1e40af;border-radius:8px;font-weight:bold;text-align:center';
+   const panel=document.getElementById('management-panel');
+   if(panel)panel.appendChild(link);else document.body.appendChild(link);
+  }
+  alert('نسخه نهایی مدیریت دانلود شد. اکنون فایل HTML دانلودشده را در گفت‌وگوی @sedmaref پیوست و ارسال کنید.');
+ }catch(error){
+  if(eitaaWindow){try{eitaaWindow.close();}catch(e){}}
+  alert('در آماده‌سازی نسخه مدیریت خطا رخ داد: '+(error&&error.message?error.message:String(error)));
+ }
+}
+\`;}
+<\/script></body></html>`;
+}
+function safeFilePart(v){return String(v||'').trim().replace(/[\\/:*?"<>|]/g,'-').replaceAll(' ','_').replace(/-+/g,'-').slice(0,70)||'بدون_عنوان';}function proposalFileName(society,title,stage){return 'Harekatyar_'+safeFilePart(society)+'_'+safeFilePart(title)+(stage?'_'+stage:'')+'.html';}
+function createRecordId(){
+  const date=new Date();const stamp=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('');
+  let suffix='';try{const bytes=new Uint8Array(4);crypto.getRandomValues(bytes);suffix=[...bytes].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();}catch(e){suffix=Math.random().toString(36).slice(2,10).toUpperCase();}
+  return 'HY-'+stamp+'-'+suffix;
+}
+function downloadStandaloneHTMLFile(payload){
+  const html=buildDocumentHtml(payload);const blob=new Blob([html],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=proposalFileName(payload.society,payload.title,payload.recordId||'متقاضی');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function printDocument(){updateAllPrintViews();window.print();}
+async function copyTextSummary(){
+  const d=getFormDataPayload();
+  const fields=[['نام انجمن',d.society],['عنوان طرح',d.title],['حوزه رقابتی',d.competition],['سطح برگزاری',d.level],['تاریخ شروع',d.start],['تاریخ خاتمه',d.end],['زمان‌بندی',d.schedule],['تعداد جلسات',d.sessions],['محل برگزاری',d.venue],['حداقل مخاطب',d.minAudience],['حداکثر ظرفیت',d.maxAudience],['هدف و ضرورت',d.purpose],['مدرس/سخنران',d.speaker],['وابستگی',d.affiliation],['تخصص',d.expertise],['شماره همراه',d.phone],['شماره دانشجویی',d.studentNo],['کد ملی',d.nationalId],['امکانات درخواستی',d.requests],['تیم اجرایی',d.team],['مبنای هزینه‌ها',d.costNotes],['هزینه ثبت‌نام هر نفر',d.fee],['تعداد ثبت‌نام‌کنندگان',d.registrants],['حمایت مالی',d.sponsor],['نام حامی',d.sponsorName],['توضیحات درآمد',d.incomeNotes]];
+  const text='پیش‌طرح فعالیت علمی (فرم شماره ۴)\n\n'+fields.map(x=>x[0]+': '+(x[1]||'—')).join('\n')+'\n\nریز هزینه‌ها:\n'+d.expenses.map((x,i)=>(i+1)+') '+x.description+' — '+money(x.amount)).join('\n')+'\nمجموع هزینه: '+money(d.totalExpenses)+'\nمجموع درآمد: '+money(d.totalIncome)+'\nتراز مالی: '+money(d.netBalance)+'\nتاریخ ثبت: '+d.submittedAt;
+  try{await navigator.clipboard.writeText(text);alert('خلاصه طرح کپی شد.');}catch(e){window.prompt('متن را کپی کنید:',text);}
+}
+function sendToEitaaDirectly(){
+  if(!ensureAuthorized())return;
+  const missing=validateAllFieldsStrictly();if(missing.length){alert('ارسال ممکن نیست. موارد ناقص:\n• '+missing.join('\n• '));return;}
+  recordId=createRecordId();submittedAt=new Date().toLocaleString('fa-IR');
+  const payload=getFormDataPayload();downloadStandaloneHTMLFile(payload);
+  const msg='فایل HTML پیش‌طرح دانلود شد. اکنون گفت‌وگوی کارشناس باز می‌شود؛ فایل دانلودشده را در گفت‌وگو پیوست و ارسال کنید. شناسه پیگیری: '+recordId;
+  alert(msg);
+  const wa=window.Eitaa?.WebApp;
+  if(wa?.openEitaaLink) wa.openEitaaLink('https://eitaa.com/sedmaref');
+  else window.open('https://eitaa.com/sedmaref','_blank','noopener');
+}
+</script>
+</body>
+</html>
